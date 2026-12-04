@@ -191,9 +191,10 @@ def build(root=ROOT):
         shutil.copytree(root/'web',stage)
         write(stage/'index.html',page('','Canadian trademark search and registration timelines',tool['description'],overview(edition,records),tool))
         routes=['records/']
-        directory=('''<h1>Canadian trademark histories</h1><p class="lead">Choose an application number to read its dates and official sources. Two applications can share a name and have different outcomes.</p>'''
-                   +'<p>'+str(len(records))+' records · checked '+display_date(checked)+'</p>'+catalogue(records,'./'))
-        write(stage/'records/index.html',page('records/','Canadian trademark records by name and application number','Browse selected Canadian trademark applications, dated actions and observed registration status.',directory,tool))
+        directory=('''<h1>Canadian trademark histories</h1><p class="lead">Try COFFEE CRISP. Two applications for ice cream had different outcomes. Open each name to follow the dates in the Canadian Intellectual Property Office records.</p>'''
+                   +'<p>'+str(len(records))+' selected applications · checked '+display_date(checked)
+                   +' · '+link('https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng','Search the full Canadian register')+'</p>'+catalogue(records,'./'))
+        write(stage/'records/index.html',page('records/','Canadian trademark histories from COFFEE CRISP to CANADARM','Search selected Canadian trademarks by name or number. Compare filings for the same name, follow changes in status and open the official CIPO records.',directory,tool))
         for rec in records:
             route='records/'+rec['number']+'/'
             write(stage/route/'index.html',page(route,*history(rec,records,checked),tool))
