@@ -4,6 +4,7 @@ from datetime import date
 from html import escape
 import json
 from pathlib import Path
+from urllib.parse import urlencode
 import shutil
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
@@ -41,13 +42,13 @@ def page(route, title, desc, body, tool):
           f'<meta property="og:title" content="{sub(title)}"><meta property="og:description" content="{sub(desc)}">'
           f'<meta property="og:type" content="website">') if route else ''
     content=f'''<!doctype html>
-<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{sub(title)} · CoolCode</title><meta name="description" content="{sub(desc)}">{tags}
 <link rel="stylesheet" href="{prefix}style.css"><script type="module" src="{prefix}app.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="trademarktrail"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap mast"><a class="brand" href="{prefix}">Trademark Trail</a><nav aria-label="Site">
-<a href="{prefix}records/">Register records</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav></div></header>
+<a href="{prefix}records/">Selected records</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav></div></header>
 <main id="main" class="wrap">{body}</main><footer><div class="wrap">
 <p>{link(TERMS,ATTRIBUTION)}</p><p>{link('https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng','Search the full Canadian Trademarks Database')} · {link('https://github.com/jsdyer/trademarktrail','Source and collection notes')} · {link('https://coolcode.ca/report/?tool=trademarktrail','Report a correction')}</p></div></footer></body></html>'''
     return content if route else add_search_metadata(content,tool, category='ReferenceApplication')
@@ -69,24 +70,40 @@ def row_link(r,prefix):
     return link(prefix+r['number']+'/',r['name'])
 
 
-def find_form(topics, statuses):
-    def options(items):
-        return ''.join(f'<option value="{sub(i)}">{sub(i)}</option>' for i in items)
-    return ('<form class="filters" data-filter hidden><label>Find a mark or number<input name="q" type="search" placeholder="Try CANADARM or a filing number"></label>'
-            '<label>Topic<select name="topic"><option value="">All topics</option>'+options(topics)+'</select></label>'
-            '<label>CIPO status<select name="status"><option value="">All statuses</option>'+options(statuses)+'</select></label>'
-            '<button type="reset">Clear</button></form><p data-matches aria-live="polite"></p>')
+NATIONAL = 'https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng'
+
+
+def find_form(records):
+    def options(key):
+        return ''.join(f'<option value="{sub(i)}">{sub(i)}</option>' for i in sorted({r[key] for r in records}))
+    examples = ('Donair', 'TIMBITS', 'CANADARM', 'BLUENOSE', 'Robertson', 'Nanaimo')
+    buttons = ''.join(f'<button type="button" data-example="{sub(q)}">{sub(q)}</button>' for q in examples
+                      if any(q.casefold() in r['name'].casefold() for r in records))
+    return (f'<form class="finder" data-filter hidden><div class="examples"><strong>Try a name</strong>{buttons}</div>'
+            '<div class="filters"><label>Find a mark or number<input name="q" type="search" maxlength="500" placeholder="Try a brand, product or number"></label>'
+            f'<label>Topic<select name="topic"><option value="">All topics</option>{options("topic")}</select></label>'
+            f'<label>CIPO status<select name="status"><option value="">All statuses</option>{options("status")}</select></label>'
+            '<button type="reset">Clear</button></div><p data-matches role="status"></p></form>'
+            '<div class="national"><div><strong>Looking beyond this collection?</strong>'
+            '<p class="small">Open the Canadian Intellectual Property Office (CIPO) to search its national database. '
+            'The link sends your search text to CIPO when you open it. Topic and status filters apply only here.</p>'
+            f'<a data-blank hidden href="{NATIONAL}">Open a blank CIPO search</a></div>'
+            f'<div class="national-links"><a class="primary" data-national href="{NATIONAL}">Search all of Canada at CIPO</a>'
+            '<a data-number hidden></a></div></div>')
 
 
 def catalogue(records,prefix):
     cards=[]
     for r in sorted(records,key=lambda r:(r['name'].casefold(),r['number'])):
         search=' '.join(map(str,[r['name'],r['number'],r.get('registration_number',''),r['topic'],r['scope']]))
+        # Also match applications typed without leading zeroes.
+        search += ' ' + str(int(r['number']))
         attrs=' '.join(f'data-{k}="{sub(v)}"' for k,v in [('search',search),('status',r['status']),('topic',r['topic'])])
         cards.append(f'<li class="card" data-mark {attrs}><span class="mono">No. {r["number"]} · {sub(r["topic"])}</span>'
                      f'<h3>{row_link(r,prefix)}</h3><p>{sub(r["scope"])}</p>'
-                     f'<p class="cardend">{sub(r["status"])} · filed {fmt(r.get("filed"))}</p></li>')
-    return find_form(sorted({r['topic'] for r in records}),sorted({r['status'] for r in records}))+ '<ul class="cards">'+''.join(cards)+'</ul>'
+                     + (f'<p class="small">Registration {sub(r["registration_number"])}</p>' if r.get('registration_number') else '')
+                     + f'<p class="cardend">{sub(r["status"])} · filed {fmt(r.get("filed"))}</p></li>')
+    return find_form(records)+ '<ul class="cards">'+''.join(cards)+'</ul>'
 
 
 def summary(r):
@@ -109,7 +126,21 @@ def comparison(records):
     def ctrl(name,label,selected):
         options=''.join(f'<option value="{r["number"]}"'+(' selected' if r['number']==selected else '')+f'>{sub(number_label(r))}</option>' for r in records)
         return f'<label>{label}<select name="{name}">{options}</select></label>'
-    return ('<section id="compare"><h2>Compare two applications</h2><p>Choose two filings to compare what they cover, their status and key dates.</p>'
+    pairs=[]
+    seen=set()
+    for r in records:
+        second=by_id.get(r.get('compare_with'))
+        if not second:
+            continue
+        key=frozenset([r['number'],second['number']])
+        if key in seen:
+            continue
+        seen.add(key)
+        href='?'+urlencode(dict(a=r['number'],b=second['number']))+'#compare'
+        label=r['name'] if r['name']==second['name'] else r['name']+' / '+second['name']
+        pairs.append(link(href,label))
+    return ('<section id="compare"><h2>Compare two applications</h2><p>Choose a pair, then open either name for the full timeline. The dates and status belong to each individual filing.</p>'
+            '<div class="examples pairs" data-pairs hidden>' + ''.join(pairs) + '</div>' +
             '<form data-compare hidden>'+ctrl('a','First mark',a['number'])+ctrl('b','Second mark',b['number'])+'</form>'
             '<div class="scroll" tabindex="0" aria-label="Trademark comparison"><table><caption>Dates and status from the register</caption>'
             '<thead><tr><th>Record</th><th data-field="name">'+link('records/'+a['number']+'/',number_label(a))+'</th>'
@@ -122,15 +153,13 @@ def comparison(records):
 def overview(edition,records):
     feat=records[0]
     return ('<div class="hero"><div><h1>Follow a Canadian trademark</h1>'
-            '<p class="lead">See when a mark was filed, advertised or registered. Pick a record for its timeline or compare two applications side by side.</p>'
-            '<p class="actions">'+link('#records','Find a trademark','primary')+' '+link('#compare','Compare marks','secondary')+'</p></div>'
-            '<aside><p class="mono">Application '+feat['number']+'</p><h2>'+sub(feat['name'])+'</h2><p>'+sub(feat.get('intro') or feat['scope'])+'</p><p>'+sub(summary(feat))+'</p>'
+            f'<p class="lead">Explore {len(records):,} handpicked applications here, or take any search to the full Canadian Trademarks Database.</p>'
+            '<p class="actions">'+link('#records','Find a trademark','primary')+' '+link('#compare','Compare marks','secondary')+' '+link(NATIONAL,'Full CIPO database','secondary national-shortcut')+'</p></div>'
+            '<aside><p class="mono">Application '+feat['number']+'</p><h2>'+sub(feat['name'])+'</h2><p>'+sub(feat.get('intro') or feat['scope'])+'</p>'
             +link('records/'+feat['number']+'/','Read the timeline →')+'</aside></div>'
-            '<section id="records"><h2>Explore the register records</h2><p>'+str(len(records))+' selected applications · CIPO checked '+display_date(edition['checked_at'])+'.</p>'
-            +catalogue(records,'records/')+'</section>'+comparison(records)+
-            '<section><h2>Have another application number?</h2><form data-lookup hidden><label>CIPO application number<input name="number" placeholder="'+feat['number']+'" inputmode="numeric" required></label>'
-            '<button>Open official record</button></form><p class="small">A lookup opens CIPO. Searches and comparisons within this collection stay in your browser.</p>'
-            +link('https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng','Search all trademarks on CIPO')+'</section>')
+            '<section id="records"><h2>Search the CoolCode collection</h2><p>Try a name, registration number or product. Type an application number to open its official record directly. '
+            'CIPO records checked '+display_date(edition['checked_at'])+'.</p>'
+            +catalogue(records,'records/')+'</section>'+comparison(records))
 
 
 def history(r,records,checked):
@@ -186,11 +215,11 @@ def build(root=ROOT):
     with TemporaryDirectory(dir=root) as tmp:
         stage=Path(tmp)/'site'
         shutil.copytree(root/'web',stage)
-        write(stage/'index.html',page('','Canadian trademark search and registration timelines',tool['description'],overview(edition,records),tool))
+        write(stage/'index.html',page('','Explore selected Canadian trademarks and search the CIPO register',tool['description'],overview(edition,records),tool))
         routes=['records/']
         directory=('''<h1>Canadian trademark histories</h1><p class="lead">Try COFFEE CRISP. Two applications for ice cream had different outcomes. Open each name to follow the dates in the Canadian Intellectual Property Office records.</p>'''
                    +'<p>'+str(len(records))+' selected applications · checked '+display_date(checked)
-                   +' · '+link('https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng','Search the full Canadian register')+'</p>'+catalogue(records,'./'))
+                   +'</p>'+catalogue(records,'./'))
         write(stage/'records/index.html',page('records/','Canadian trademark histories from COFFEE CRISP to CANADARM','Search selected Canadian trademarks by name or number. Compare filings for the same name, follow changes in status and open the official CIPO records.',directory,tool))
         for rec in records:
             route='records/'+rec['number']+'/'

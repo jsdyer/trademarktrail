@@ -1,4 +1,4 @@
-import { matches, sourceURL } from './model.mjs';
+import { matches, sourceURL, nationalURL } from './model.mjs';
 
 const $ = selector => document.querySelector(selector);
 const url = new URL(location.href);
@@ -12,15 +12,49 @@ if (filters) {
       card.hidden = !matches(card.dataset,fields.q.value,fields.status.value,fields.topic.value);
       if (!card.hidden) count++;
     }
-    $('[data-matches]').textContent = count ? count + (count === 1 ? ' matching application' : ' matching applications') : 'No matching applications. Clear the filters to see all records.';
+    const q = fields.q.value.trim();
+    const elsewhere = $('[data-national]');
+    elsewhere.href = nationalURL(q);
+    const carried = new URL(elsewhere.href).searchParams.has('payload');
+    elsewhere.textContent = carried ? 'Search this text at CIPO →' : 'Search all of Canada at CIPO →';
+    const shortcut = $('.national-shortcut');
+    if (shortcut) {
+      shortcut.href = elsewhere.href;
+      shortcut.textContent = carried ? 'Search this text at CIPO' : 'Full CIPO database';
+    }
+    $('[data-blank]').hidden = !carried;
+    const direct = $('[data-number]');
+    const href = sourceURL(q);
+    direct.hidden = !href;
+    if (href) {
+      direct.href = href;
+      direct.textContent = 'Open application ' + q + ' directly at CIPO';
+    } else direct.removeAttribute('href');
+    const total = cards.length.toLocaleString('en-CA');
+    const filtered = fields.status.value || fields.topic.value;
+    const message = count ? 'Showing ' + count + ' of ' + total + ' selected applications.'
+      : 'No match among these ' + total + ' selected applications' + (filtered ? ' with these filters' : '') +
+        '. ' + (filtered ? 'Try clearing the filters. ' : '') + 'Other applications may exist in the national database.';
+    $('[data-matches]').textContent = message + (q && !carried ? ' Enter up to 500 characters to carry your text to CIPO.' : '');
+    for (const button of filters.querySelectorAll('[data-example]')) {
+      button.setAttribute('aria-pressed',String(!filtered && q === button.dataset.example));
+    }
     for (const key of ['q','topic','status']) {
       if (fields[key].value) url.searchParams.set(key,fields[key].value);
       else url.searchParams.delete(key);
     }
+    url.hash=location.hash;
     history.replaceState(null,'',url);
   }
   for (const key of ['q','topic','status']) fields[key].value = url.searchParams.get(key) || '';
   filters.hidden = false;
+  filters.addEventListener('click',event=>{
+    const button=event.target.closest('[data-example]');
+    if (!button) return;
+    fields.q.value=button.dataset.example;
+    fields.status.value=fields.topic.value='';
+    filter();
+  });
   filters.addEventListener('input',filter);
   filters.addEventListener('submit',e=>{e.preventDefault();filter();});
   filters.addEventListener('reset',()=>setTimeout(filter,0));
@@ -56,6 +90,7 @@ if (form) {
         url.hash='compare';history.replaceState(null,'',url);
       }
     }
+    $('[data-pairs]').hidden=false;
     form.hidden=false;
     form.addEventListener('change',event=>{
       if (fields.a.value===fields.b.value && records.size>1) {
@@ -66,16 +101,4 @@ if (form) {
     });
     compare(false);
   }
-}
-const official=$('[data-lookup]');
-if (official) {
-  official.hidden=false;
-  official.addEventListener('submit',e=>{
-    e.preventDefault();
-    const field=official.elements.number;
-    const href=sourceURL(field.value);
-    if (href) location.assign(href);
-    else { field.setCustomValidity('Enter a CIPO application number of up to seven digits.');field.reportValidity(); }
-  });
-  official.elements.number.addEventListener('input',()=>official.elements.number.setCustomValidity(''));
 }

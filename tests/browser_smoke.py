@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
+from urllib.parse import parse_qs, unquote, urlparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -49,6 +50,38 @@ def run():
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     assert page.get_by_role('link',name='Find a trademark').bounding_box()['y']<650
                 page.screenshot(path=str(shots/'mobile.png'))
+                # Search transfers only on a deliberate click. Capture the outgoing
+                # navigation locally so CI does not depend on the national service.
+                sent=[]
+                def intercept(route):
+                    sent.append(route.request.url)
+                    route.fulfill(body="CIPO search",content_type="text/plain")
+                page.route('https://ised-isde.canada.ca/**',intercept)
+                page.get_by_label('Find a mark or number').fill('Absent brand & café')
+                expect(page.locator('[data-matches]')).to_contain_text('No match among these')
+                expect(page.locator('[data-mark]:visible')).to_have_count(0)
+                expect(page.locator('[data-blank]')).to_be_visible()
+                assert page.locator('.national-shortcut').get_attribute('href') == page.locator('[data-national]').get_attribute('href')
+                assert not sent
+                page.locator('[data-national]').click()
+                query=parse_qs(urlparse(sent[0]).query)
+                assert json.loads(unquote(query['payload'][0]))['textfield1']=='Absent brand & café'
+                page.goto(base+'records/')
+                page.get_by_label('Find a mark or number').fill('0,871,883')
+                expect(page.locator('[data-mark]:visible')).to_have_count(1)
+                expect(page.locator('[data-number]')).to_have_attribute('href','https://ised-isde.canada.ca/cipo/trademark-search/871883?lang=eng')
+                page.get_by_label('CIPO status').select_option(selected_status)
+                page.get_by_role('button',name='Donair').click()
+                expect(page.get_by_label('CIPO status')).to_have_value('')
+                expect(page.locator('[data-number]')).to_be_hidden()
+                expect(page.locator('[data-mark]:visible')).to_have_count(sum('donair' in r['name'].lower() for r in records.values()))
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.get_by_role('button',name='Clear').click()
+                expect(page.locator('[data-mark]:visible')).to_have_count(len(records))
+                page.goto(base)
+                page.locator('[data-pairs] a').filter(has_text='TIMBITS').first.click()
+                expect(page.locator('[data-field="scope"]').last).to_contain_text('virtual worlds')
+                page.goto(base)
                 page.get_by_role('link',name='Read the timeline').click()
                 expect(page.locator('h1')).to_have_text('COFFEE CRISP')
                 expect(page.get_by_text('Registration TMA510375.')).to_be_visible()

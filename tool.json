@@ -1,7 +1,7 @@
 {
   "id": "trademarktrail",
   "title": "Trademark Trail",
-  "description": "Search selected Canadian trademarks, compare two applications and follow filing, advertisement and registration dates to the official register.",
+  "description": "Explore selected Canadian trademark timelines and compare filings. Send any name to the national CIPO search or open an official application by number.",
   "category": "explorers",
   "tags": [
     "trademarks",
@@ -9,7 +9,10 @@
     "Canadian brands",
     "registration",
     "intellectual property",
-    "opposition"
+    "opposition",
+    "Canadian Trademarks Database",
+    "trademark search",
+    "application numbers"
   ],
   "icon": "files",
   "url": "/trademarktrail/",

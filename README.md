@@ -1,9 +1,9 @@
 # Trademark Trail
 
-[Open Trademark Trail](https://coolcode.ca/trademarktrail/) to follow a Canadian trademark through the action history published by the Canadian Intellectual Property Office (CIPO). Search the reviewed collection by mark, application number, registration number or subject, or open an arbitrary application number on CIPO.
+[Open Trademark Trail](https://coolcode.ca/trademarktrail/) to follow a Canadian trademark through the action history published by the Canadian Intellectual Property Office (CIPO). Search the reviewed collection by mark, application number, registration number or subject. You can send the same text to the national CIPO search or open any application number directly on CIPO.
 
 <!-- coolcode:guide -->
-Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation.
+The CoolCode search covers selected applications. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation.
 <!-- /coolcode:guide -->
 
 ## Read the source record
@@ -12,9 +12,15 @@ The [numbered record directory](https://coolcode.ca/trademarktrail/records/) and
 
 The page distinguishes the observed CIPO status from dated actions. Class numbers appear where CIPO explicitly lists them alongside goods or services. Filing and registration dates use the biographical fields or, when absent, their first matching entry in the dated action history. Unlisted means neither provided the date. The chronology uses the action date column. Due dates, agents, personal addresses and artwork are excluded.
 
-Searches run in the browser, with filters and selected application numbers reflected in the URL for sharing. Using the direct number lookup opens CIPO and sends that number to its website. The site uses the shared CoolCode tool counter and [correction form](https://coolcode.ca/report/?tool=trademarktrail).
+Typing filters the saved cards in the browser. The page puts filters and selected numbers in the URL for sharing, so anyone with that link can see them. No match here only means no selected application matched those filters.
+
+Following the national link opens CIPO’s own search with the text in its All field. CIPO handles the results, limits and search syntax. Topic and status filters stay on CoolCode. The separate number link opens a single CIPO application. If the national search format changes, use the blank search link and paste the text directly. To verify the handoff, search COFFEE CRISP in CIPO’s All field and compare the resulting URL with the link from this tool. CIPO currently encodes its JSON before adding it as the payload parameter. Keep the settings in `web/model.mjs` aligned with that form.
+
+The site uses the shared CoolCode tool counter and [correction form](https://coolcode.ca/report/?tool=trademarktrail).
 
 ## Expand or customize
+
+The shortcuts in `scripts/build.py` under `find_form` appear only when a saved name matches. Add a term to `examples` there to suggest a different search. Comparison shortcuts come from the roster.
 
 1. Add a seven-digit CIPO application number, a topic and a brief editorial scope note to `data/roster.json`. Preserve leading zeroes. Put the featured example first and optionally add a short question in its `intro` field. Its comparison opens by default. An optional `compare_with` names a different application already in the collection. For a verified issue, add a journal URL, publication date and page citation. Check any linked history or jurisdiction independently.
 2. From a Python 3.12 environment, install `python3 -m pip install -r scripts/collector-requirements.txt` and run `python3 scripts/refresh.py`. It requests only the named public pages, validates the returned numbers, labels and action histories, and replaces the single published edition after the collection succeeds. There is no archive of superseded editions on the site.
