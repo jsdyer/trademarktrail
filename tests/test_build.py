@@ -53,3 +53,12 @@ class TestRecords(unittest.TestCase):
             self.assertIn('rel="canonical" href="'+url+'"',text)
             self.assertIn(ATTRIBUTION,text)
             self.assertIn('New test mark.',text)
+
+            # Withdrawing an application must clear old files as well as search results.
+            roster.write_text(json.dumps(rows[:-1]))
+            edition['records'].pop()
+            reg.write_text(json.dumps(edition))
+            build(root)
+            self.assertFalse((root/'dist/records/9990001').exists())
+            for path in ('index.html','records/index.html','sitemap.xml','data/compare.json'):
+                self.assertNotIn('9990001',(root/'dist'/path).read_text())

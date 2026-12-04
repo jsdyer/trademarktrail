@@ -1,36 +1,16 @@
 [
   {
-    "number": "2090183",
-    "topic": "Online gaming",
-    "scope": "Providing casino games and video games over the internet.",
-    "compare_with": "2090184",
-    "journal": {
-      "url": "https://publications.gc.ca/collections/collection_2022/opic-cipo/RG42-2-69-3557-eng.pdf#page=957",
-      "published": "2022-12-28",
-      "label": "Trademarks Journal, volume 69, issue 3557, page 957"
-    }
+    "number": "0871883",
+    "topic": "Food and drink",
+    "scope": "Ice cream.",
+    "compare_with": "0607708",
+    "intro": "Two applications used this name for ice cream. Which one made it to registration?"
   },
   {
-    "number": "2090184",
-    "topic": "Online gaming",
-    "scope": "Providing casino games and video games over the internet.",
-    "compare_with": "2090185",
-    "journal": {
-      "url": "https://publications.gc.ca/collections/collection_2022/opic-cipo/RG42-2-69-3557-eng.pdf#page=958",
-      "published": "2022-12-28",
-      "label": "Trademarks Journal, volume 69, issue 3557, page 958"
-    }
-  },
-  {
-    "number": "2090185",
-    "topic": "Online gaming",
-    "scope": "Providing casino games and video games over the internet.",
-    "compare_with": "2090183",
-    "journal": {
-      "url": "https://publications.gc.ca/collections/collection_2022/opic-cipo/RG42-2-69-3557-eng.pdf#page=959",
-      "published": "2022-12-28",
-      "label": "Trademarks Journal, volume 69, issue 3557, page 959"
-    }
+    "number": "0607708",
+    "topic": "Food and drink",
+    "scope": "Ice cream.",
+    "compare_with": "0871883"
   },
   {
     "number": "2060180",
@@ -65,15 +45,96 @@
     "scope": "A filing covering multiple goods and services, including clothing, novelty items and restaurant services."
   },
   {
-    "number": "0607708",
+    "number": "0057672",
     "topic": "Food and drink",
-    "scope": "Ice cream.",
+    "scope": "Ginger ale. The mark includes a map.",
+    "compare_with": "0197491"
+  },
+  {
+    "number": "0652012",
+    "topic": "Books and film",
+    "scope": "Includes cookbooks, rag doll patterns, books and films."
+  },
+  {
+    "number": "0602758",
+    "topic": "Food and drink",
+    "scope": "Includes donair meat, sauce and submarine sandwiches.",
+    "compare_with": "1336673"
+  },
+  {
+    "number": "1336673",
+    "topic": "Food and drink",
+    "scope": "A sandwich with grilled donair meat and sweet garlic sauce.",
+    "compare_with": "0602758"
+  },
+  {
+    "number": "1803902",
+    "topic": "Food and drink",
+    "scope": "Mixed spices.",
+    "compare_with": "1336673"
+  },
+  {
+    "number": "0534214",
+    "topic": "Food and drink",
+    "scope": "Ice cream products.",
     "compare_with": "0871883"
   },
   {
-    "number": "0871883",
+    "number": "1947947",
     "topic": "Food and drink",
-    "scope": "Ice cream.",
-    "compare_with": "0607708"
+    "scope": "Includes baked beans, hash browns and milk drinks.",
+    "compare_with": "2186880"
+  },
+  {
+    "number": "2186880",
+    "topic": "Digital goods",
+    "scope": "Includes downloadable food and drinks for virtual worlds.",
+    "compare_with": "1947947"
+  },
+  {
+    "number": "0828360",
+    "topic": "Clothing and equipment",
+    "scope": "Includes jewellery, snowboards and snowboard boots.",
+    "compare_with": "1367765"
+  },
+  {
+    "number": "1367765",
+    "topic": "Clothing and equipment",
+    "scope": "Includes backpacks, messenger bags, water bottles and clothing.",
+    "compare_with": "0828360"
+  },
+  {
+    "number": "1168356",
+    "topic": "Clothing and equipment",
+    "scope": "Blankets and coats."
+  },
+  {
+    "number": "1535567",
+    "topic": "Clothing and equipment",
+    "scope": "Includes underwear and T-shirts."
+  },
+  {
+    "number": "0792852",
+    "topic": "Communications",
+    "scope": "Telephone and telecommunications equipment, including software.",
+    "compare_with": "1198574"
+  },
+  {
+    "number": "0320232",
+    "topic": "Hardware",
+    "scope": "Screws and screwdrivers.",
+    "compare_with": "0344307"
+  },
+  {
+    "number": "0344307",
+    "topic": "Hardware",
+    "scope": "Includes screws, bolts, nuts and screwdrivers.",
+    "compare_with": "0320233"
+  },
+  {
+    "number": "0320233",
+    "topic": "Hardware",
+    "scope": "Screws and screwdrivers.",
+    "compare_with": "0320232"
   }
 ]

@@ -4,154 +4,114 @@
   "licence": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/terms-and-conditions-use-canadian-intellectual-property-data",
   "records": [
     {
-      "number": "2090183",
-      "name": "TrueNorth.bet",
+      "number": "0871883",
+      "name": "COFFEE CRISP",
       "status": "REGISTERED",
-      "classes": [
-        41
-      ],
+      "classes": [],
       "actions": [
         {
-          "date": "2021-03-09",
+          "date": "1998-03-11",
           "label": "Filed"
         },
         {
-          "date": "2021-03-09",
+          "date": "1998-03-18",
           "label": "Created"
         },
         {
-          "date": "2021-03-09",
+          "date": "1998-03-20",
           "label": "Formalized"
         },
         {
-          "date": "2022-11-24",
+          "date": "1998-05-04",
           "label": "Search Recorded"
         },
         {
-          "date": "2022-11-30",
+          "date": "1998-05-19",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "1998-09-16",
           "label": "Approved"
         },
         {
-          "date": "2022-11-30",
-          "label": "Approval Notice Sent"
-        },
-        {
-          "date": "2022-12-28",
+          "date": "1998-10-21",
           "label": "Advertised"
         },
         {
-          "date": "2023-03-15",
-          "label": "Registration Pending"
+          "date": "1999-01-14",
+          "label": "Allowed"
         },
         {
-          "date": "2023-03-15",
+          "date": "1999-01-14",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "1999-04-01",
           "label": "Registered"
+        },
+        {
+          "date": "2014-04-01",
+          "label": "Renewed"
+        },
+        {
+          "date": "2016-09-12",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2017-01-27",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2018-04-26",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2023-12-05",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2025-01-21",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2026-09-02",
+          "label": "Agent Changed"
         }
       ],
-      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2090183?lang=eng",
-      "filed": "2021-03-09",
-      "registered": "2023-03-15",
-      "registration_number": "TMA1171288"
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/871883?lang=eng",
+      "filed": "1998-03-11",
+      "registered": "1999-04-01",
+      "registration_number": "TMA510375"
     },
     {
-      "number": "2090184",
-      "name": "TrueNorth ESports",
-      "status": "REGISTERED",
-      "classes": [
-        41
-      ],
+      "number": "0607708",
+      "name": "COFFEE CRISP",
+      "status": "ABANDONED",
+      "classes": [],
       "actions": [
         {
-          "date": "2021-03-09",
+          "date": "1988-05-27",
           "label": "Filed"
         },
         {
-          "date": "2021-03-09",
-          "label": "Created"
-        },
-        {
-          "date": "2021-03-09",
-          "label": "Formalized"
-        },
-        {
-          "date": "2022-11-24",
+          "date": "1988-08-12",
           "label": "Search Recorded"
         },
         {
-          "date": "2022-11-30",
-          "label": "Approved"
-        },
-        {
-          "date": "2022-11-30",
-          "label": "Approval Notice Sent"
-        },
-        {
-          "date": "2022-12-28",
+          "date": "1988-11-23",
           "label": "Advertised"
         },
         {
-          "date": "2023-03-15",
-          "label": "Registration Pending"
+          "date": "1989-01-27",
+          "label": "Allowed"
         },
         {
-          "date": "2023-03-15",
-          "label": "Registered"
+          "date": "1992-08-07",
+          "label": "Abandoned"
         }
       ],
-      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2090184?lang=eng",
-      "filed": "2021-03-09",
-      "registered": "2023-03-15",
-      "registration_number": "TMA1171289"
-    },
-    {
-      "number": "2090185",
-      "name": "TrueNorth",
-      "status": "REGISTERED",
-      "classes": [
-        41
-      ],
-      "actions": [
-        {
-          "date": "2021-03-09",
-          "label": "Filed"
-        },
-        {
-          "date": "2021-03-09",
-          "label": "Created"
-        },
-        {
-          "date": "2021-03-09",
-          "label": "Formalized"
-        },
-        {
-          "date": "2022-11-24",
-          "label": "Search Recorded"
-        },
-        {
-          "date": "2022-11-30",
-          "label": "Approved"
-        },
-        {
-          "date": "2022-11-30",
-          "label": "Approval Notice Sent"
-        },
-        {
-          "date": "2022-12-28",
-          "label": "Advertised"
-        },
-        {
-          "date": "2023-03-15",
-          "label": "Registration Pending"
-        },
-        {
-          "date": "2023-03-15",
-          "label": "Registered"
-        }
-      ],
-      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2090185?lang=eng",
-      "filed": "2021-03-09",
-      "registered": "2023-03-15",
-      "registration_number": "TMA1171290"
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/607708?lang=eng",
+      "filed": "1988-05-27"
     },
     {
       "number": "2060180",
@@ -620,114 +580,1559 @@
       "registration_number": "TMA420972"
     },
     {
-      "number": "0607708",
-      "name": "COFFEE CRISP",
-      "status": "ABANDONED",
-      "classes": [],
-      "actions": [
-        {
-          "date": "1988-05-27",
-          "label": "Filed"
-        },
-        {
-          "date": "1988-08-12",
-          "label": "Search Recorded"
-        },
-        {
-          "date": "1988-11-23",
-          "label": "Advertised"
-        },
-        {
-          "date": "1989-01-27",
-          "label": "Allowed"
-        },
-        {
-          "date": "1992-08-07",
-          "label": "Abandoned"
-        }
-      ],
-      "source": "https://ised-isde.canada.ca/cipo/trademark-search/607708?lang=eng",
-      "filed": "1988-05-27"
-    },
-    {
-      "number": "0871883",
-      "name": "COFFEE CRISP",
+      "number": "0057672",
+      "name": "\"CANADA DRY\" & MAP DESIGN",
       "status": "REGISTERED",
       "classes": [],
       "actions": [
         {
-          "date": "1998-03-11",
-          "label": "Filed"
-        },
-        {
-          "date": "1998-03-18",
-          "label": "Created"
-        },
-        {
-          "date": "1998-03-20",
-          "label": "Formalized"
-        },
-        {
-          "date": "1998-05-04",
-          "label": "Search Recorded"
-        },
-        {
-          "date": "1998-05-19",
-          "label": "Examiner's First Report"
-        },
-        {
-          "date": "1998-09-16",
-          "label": "Approved"
-        },
-        {
-          "date": "1998-10-21",
-          "label": "Advertised"
-        },
-        {
-          "date": "1999-01-14",
-          "label": "Allowed"
-        },
-        {
-          "date": "1999-01-14",
-          "label": "Allowance Notice Sent"
-        },
-        {
-          "date": "1999-04-01",
+          "date": "1907-01-18",
           "label": "Registered"
         },
         {
-          "date": "2014-04-01",
+          "date": "1987-01-18",
           "label": "Renewed"
         },
         {
-          "date": "2016-09-12",
-          "label": "Rep for Service Changed"
-        },
-        {
-          "date": "2017-01-27",
-          "label": "Rep for Service Changed"
-        },
-        {
-          "date": "2018-04-26",
+          "date": "1997-03-25",
           "label": "Amendment to Registration"
         },
         {
-          "date": "2023-12-05",
-          "label": "Agent Changed"
+          "date": "2002-01-18",
+          "label": "Renewed"
         },
         {
-          "date": "2025-01-21",
+          "date": "2002-02-06",
+          "label": "Renewal Notice Sent"
+        },
+        {
+          "date": "2008-06-10",
           "label": "Amendment to Registration"
         },
         {
-          "date": "2026-09-02",
+          "date": "2008-07-25",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2009-03-09",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2009-11-23",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2009-11-25",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2017-01-18",
+          "label": "Renewed"
+        },
+        {
+          "date": "2026-04-21",
           "label": "Agent Changed"
         }
       ],
-      "source": "https://ised-isde.canada.ca/cipo/trademark-search/871883?lang=eng",
-      "filed": "1998-03-11",
-      "registered": "1999-04-01",
-      "registration_number": "TMA510375"
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/57672?lang=eng",
+      "registered": "1907-01-18",
+      "registration_number": "TMDA11606"
+    },
+    {
+      "number": "0652012",
+      "name": "ANNE OF GREEN GABLES",
+      "status": "REGISTERED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "1990-02-26",
+          "label": "Filed"
+        },
+        {
+          "date": "1990-03-08",
+          "label": "Created"
+        },
+        {
+          "date": "1990-04-20",
+          "label": "Formalized"
+        },
+        {
+          "date": "1990-06-10",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "1990-10-10",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "1990-10-11",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1991-07-18",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1992-02-11",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1992-08-18",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1992-09-17",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1993-06-17",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1994-01-19",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1994-08-09",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1995-03-01",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1996-02-14",
+          "label": "Approved"
+        },
+        {
+          "date": "1996-03-27",
+          "label": "Advertised"
+        },
+        {
+          "date": "1996-05-10",
+          "label": "Opposed"
+        },
+        {
+          "date": "1997-11-07",
+          "label": "Opposition Removed"
+        },
+        {
+          "date": "1997-11-14",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "1997-11-14",
+          "label": "Allowed"
+        },
+        {
+          "date": "1998-02-11",
+          "label": "Registered"
+        },
+        {
+          "date": "2009-03-09",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2009-11-25",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2013-02-11",
+          "label": "Renewed"
+        },
+        {
+          "date": "2026-04-21",
+          "label": "Agent Changed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/652012?lang=eng",
+      "filed": "1990-02-26",
+      "registered": "1998-02-11",
+      "registration_number": "TMA489653"
+    },
+    {
+      "number": "0602758",
+      "name": "MR. DONAIR THE ORIGINAL & DESIGN",
+      "status": "EXPUNGED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "1988-03-14",
+          "label": "Filed"
+        },
+        {
+          "date": "1988-05-19",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "1988-06-06",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1989-01-05",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1989-07-25",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1990-01-19",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1990-04-05",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1990-05-14",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1990-12-12",
+          "label": "Advertised"
+        },
+        {
+          "date": "1991-06-14",
+          "label": "Allowed"
+        },
+        {
+          "date": "1991-06-14",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "1991-08-30",
+          "label": "Registered"
+        },
+        {
+          "date": "2001-01-26",
+          "label": "Agent Name Changed"
+        },
+        {
+          "date": "2001-01-26",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2001-09-14",
+          "label": "Agent Name Changed"
+        },
+        {
+          "date": "2001-09-14",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2005-11-10",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2006-08-30",
+          "label": "Renewed"
+        },
+        {
+          "date": "2006-10-20",
+          "label": "Assignment Correspondence Created"
+        },
+        {
+          "date": "2006-12-04",
+          "label": "Assignment Correspondence Created"
+        },
+        {
+          "date": "2007-09-25",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2013-01-28",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2013-05-14",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2013-05-14",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2015-06-03",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2021-08-30",
+          "label": "Renewed"
+        },
+        {
+          "date": "2021-09-22",
+          "label": "Renewal Notice Sent"
+        },
+        {
+          "date": "2021-10-25",
+          "label": "Requirement to Furnish Statement Under Subsection 44.1(1) Sent"
+        },
+        {
+          "date": "2022-05-16",
+          "label": "Failure to Furnish Statement Under Subsection 44.1(1) Sent"
+        },
+        {
+          "date": "2022-10-12",
+          "label": "Expunged for Failure to Furnish Statement Under Subsection 44.1(1) Sent"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/602758?lang=eng",
+      "filed": "1988-03-14",
+      "registered": "1991-08-30",
+      "registration_number": "TMA388142"
+    },
+    {
+      "number": "1336673",
+      "name": "DONAIR BURGER",
+      "status": "REGISTERED",
+      "classes": [
+        30
+      ],
+      "actions": [
+        {
+          "date": "2007-02-15",
+          "label": "Filed"
+        },
+        {
+          "date": "2007-02-23",
+          "label": "Created"
+        },
+        {
+          "date": "2007-02-28",
+          "label": "Formalized"
+        },
+        {
+          "date": "2007-08-22",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2007-08-22",
+          "label": "Approved"
+        },
+        {
+          "date": "2007-09-19",
+          "label": "Advertised"
+        },
+        {
+          "date": "2007-12-07",
+          "label": "Allowed"
+        },
+        {
+          "date": "2007-12-07",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "2008-02-26",
+          "label": "Registered"
+        },
+        {
+          "date": "2021-09-29",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2022-08-01",
+          "label": "Requirement to Furnish Statement Under Subsection 44.1(1) Sent"
+        },
+        {
+          "date": "2023-02-26",
+          "label": "Renewed"
+        },
+        {
+          "date": "2023-04-25",
+          "label": "Nice Class(es) Acceptance Letter Sent"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1336673?lang=eng",
+      "filed": "2007-02-15",
+      "registered": "2008-02-26",
+      "registration_number": "TMA708247"
+    },
+    {
+      "number": "1803902",
+      "name": "Donair Spice Brand Text",
+      "status": "REGISTERED",
+      "classes": [
+        30
+      ],
+      "actions": [
+        {
+          "date": "2016-10-11",
+          "label": "Filed"
+        },
+        {
+          "date": "2016-10-11",
+          "label": "Created"
+        },
+        {
+          "date": "2016-10-14",
+          "label": "Formalized"
+        },
+        {
+          "date": "2017-06-08",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2017-06-08",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2018-04-17",
+          "label": "Amendment to Application"
+        },
+        {
+          "date": "2018-04-30",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2018-06-21",
+          "label": "Approved"
+        },
+        {
+          "date": "2018-07-11",
+          "label": "Advertised"
+        },
+        {
+          "date": "2018-10-26",
+          "label": "Allowed"
+        },
+        {
+          "date": "2018-10-26",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "2019-03-01",
+          "label": "Registered"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1803902?lang=eng",
+      "filed": "2016-10-11",
+      "registered": "2019-03-01",
+      "registration_number": "TMA1016318"
+    },
+    {
+      "number": "0534214",
+      "name": "NANAIMO BARS",
+      "status": "ABANDONED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "1985-01-02",
+          "label": "Filed"
+        },
+        {
+          "date": "1987-04-30",
+          "label": "Abandoned"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/534214?lang=eng",
+      "filed": "1985-01-02"
+    },
+    {
+      "number": "1947947",
+      "name": "TIMBITS DESIGN",
+      "status": "REGISTERED",
+      "classes": [
+        29,
+        30,
+        36,
+        43
+      ],
+      "actions": [
+        {
+          "date": "2019-02-25",
+          "label": "Filed"
+        },
+        {
+          "date": "2019-02-25",
+          "label": "Created"
+        },
+        {
+          "date": "2019-03-01",
+          "label": "Formalized"
+        },
+        {
+          "date": "2020-01-09",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2020-06-01",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2021-01-30",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2022-04-29",
+          "label": "Pre-Assessment Letter Sent"
+        },
+        {
+          "date": "2022-10-13",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2022-10-19",
+          "label": "Approved"
+        },
+        {
+          "date": "2022-10-19",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2022-11-16",
+          "label": "Advertised"
+        },
+        {
+          "date": "2023-02-08",
+          "label": "Registration Pending"
+        },
+        {
+          "date": "2023-02-08",
+          "label": "Registration Fee Notice Sent"
+        },
+        {
+          "date": "2023-02-22",
+          "label": "Registered"
+        },
+        {
+          "date": "2024-07-10",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2024-08-01",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2024-09-20",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2024-10-18",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2026-02-05",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2026-02-05",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2026-02-19",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2026-04-21",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-11-26",
+          "label": "Security Interest Placed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1947947?lang=eng",
+      "filed": "2019-02-25",
+      "registered": "2023-02-22",
+      "registration_number": "TMA1167310"
+    },
+    {
+      "number": "2186880",
+      "name": "TIMBITS",
+      "status": "REGISTERED",
+      "classes": [
+        9
+      ],
+      "actions": [
+        {
+          "date": "2022-05-19",
+          "label": "Filed"
+        },
+        {
+          "date": "2022-05-19",
+          "label": "Created"
+        },
+        {
+          "date": "2022-05-19",
+          "label": "Formalized"
+        },
+        {
+          "date": "2022-07-20",
+          "label": "Pre-Assessment Letter Sent"
+        },
+        {
+          "date": "2022-10-13",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2022-10-13",
+          "label": "Search Removed"
+        },
+        {
+          "date": "2022-10-13",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2022-10-13",
+          "label": "Search Removed"
+        },
+        {
+          "date": "2024-09-27",
+          "label": "Agent Name Changed"
+        },
+        {
+          "date": "2024-09-27",
+          "label": "Agent Name Changed"
+        },
+        {
+          "date": "2025-03-13",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2025-03-13",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2025-03-14",
+          "label": "Approved"
+        },
+        {
+          "date": "2025-03-14",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2025-04-16",
+          "label": "Advertised"
+        },
+        {
+          "date": "2025-04-28",
+          "label": "Advertisement Removed"
+        },
+        {
+          "date": "2025-04-28",
+          "label": "Approval Removed"
+        },
+        {
+          "date": "2025-04-28",
+          "label": "Note to file"
+        },
+        {
+          "date": "2025-09-04",
+          "label": "Approved"
+        },
+        {
+          "date": "2025-09-04",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2025-11-12",
+          "label": "Advertised"
+        },
+        {
+          "date": "2026-01-30",
+          "label": "Registration Pending"
+        },
+        {
+          "date": "2026-01-30",
+          "label": "Registered"
+        },
+        {
+          "date": "2026-02-05",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2026-02-05",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2026-02-19",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2026-04-21",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-11-26",
+          "label": "Security Interest Placed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2186880?lang=eng",
+      "filed": "2022-05-19",
+      "registered": "2026-01-30",
+      "registration_number": "TMA1381777"
+    },
+    {
+      "number": "0828360",
+      "name": "ROOTS",
+      "status": "REGISTERED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "1996-11-08",
+          "label": "Filed"
+        },
+        {
+          "date": "1996-11-15",
+          "label": "Created"
+        },
+        {
+          "date": "1996-12-03",
+          "label": "Formalized"
+        },
+        {
+          "date": "1997-03-21",
+          "label": "NUANS Search Recorded"
+        },
+        {
+          "date": "1997-03-26",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "1997-09-24",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1997-12-11",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "1998-02-18",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1998-08-18",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "1998-12-01",
+          "label": "Approved"
+        },
+        {
+          "date": "1999-01-06",
+          "label": "Advertised"
+        },
+        {
+          "date": "1999-04-01",
+          "label": "Allowed"
+        },
+        {
+          "date": "1999-04-01",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "1999-07-29",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "1999-07-29",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "1999-11-23",
+          "label": "Registered"
+        },
+        {
+          "date": "2001-08-08",
+          "label": "Agent Name Changed"
+        },
+        {
+          "date": "2001-08-08",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2009-08-12",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-08-12",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-08-19",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-08-20",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-08-20",
+          "label": "Clerical Correction"
+        },
+        {
+          "date": "2009-08-20",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-10-07",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2009-12-14",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2012-06-28",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2012-06-28",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2014-07-09",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2014-11-23",
+          "label": "Renewed"
+        },
+        {
+          "date": "2015-05-15",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2015-11-30",
+          "label": "Clerical Correction"
+        },
+        {
+          "date": "2015-11-30",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2015-11-30",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2015-12-09",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2015-12-09",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2016-01-25",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2016-01-25",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2016-02-11",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2022-02-11",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-09-18",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-11-02",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2026-11-02",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2026-11-13",
+          "label": "Change of Title Registered"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/828360?lang=eng",
+      "filed": "1996-11-08",
+      "registered": "1999-11-23",
+      "registration_number": "TMA519752"
+    },
+    {
+      "number": "1367765",
+      "name": "ROOTS",
+      "status": "REGISTERED",
+      "classes": [
+        18,
+        21,
+        25,
+        27,
+        41
+      ],
+      "actions": [
+        {
+          "date": "2007-10-17",
+          "label": "Filed"
+        },
+        {
+          "date": "2007-10-17",
+          "label": "Created"
+        },
+        {
+          "date": "2007-10-18",
+          "label": "Formalized"
+        },
+        {
+          "date": "2008-05-01",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2008-05-01",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2008-06-19",
+          "label": "Approved"
+        },
+        {
+          "date": "2008-07-16",
+          "label": "Advertised"
+        },
+        {
+          "date": "2008-10-03",
+          "label": "Allowed"
+        },
+        {
+          "date": "2008-10-03",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "2008-11-17",
+          "label": "Registered"
+        },
+        {
+          "date": "2009-08-12",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-08-12",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-08-19",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-08-20",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-08-20",
+          "label": "Clerical Correction"
+        },
+        {
+          "date": "2009-08-20",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-12-14",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2012-06-28",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2012-06-28",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2014-07-09",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2015-05-15",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2015-11-30",
+          "label": "Clerical Correction"
+        },
+        {
+          "date": "2015-11-30",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2015-11-30",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2015-12-09",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2015-12-09",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2016-01-25",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2016-01-25",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2016-02-11",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2022-02-11",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2023-03-01",
+          "label": "Adjusted Renewal Fee Received"
+        },
+        {
+          "date": "2023-07-17",
+          "label": "Nice Correspondence Sent"
+        },
+        {
+          "date": "2023-08-22",
+          "label": "Nice Class(es) Acceptance Letter Sent"
+        },
+        {
+          "date": "2023-11-17",
+          "label": "Renewed"
+        },
+        {
+          "date": "2026-09-18",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-11-02",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2026-11-02",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2026-11-13",
+          "label": "Change of Title Registered"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1367765?lang=eng",
+      "filed": "2007-10-17",
+      "registered": "2008-11-17",
+      "registration_number": "TMA728513"
+    },
+    {
+      "number": "1168356",
+      "name": "POINT BLANKET",
+      "status": "REGISTERED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "2003-02-17",
+          "label": "Filed"
+        },
+        {
+          "date": "2003-02-24",
+          "label": "Created"
+        },
+        {
+          "date": "2003-02-28",
+          "label": "Formalized"
+        },
+        {
+          "date": "2003-04-11",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2003-05-08",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2003-12-23",
+          "label": "Approved"
+        },
+        {
+          "date": "2004-01-28",
+          "label": "Advertised"
+        },
+        {
+          "date": "2004-04-16",
+          "label": "Allowed"
+        },
+        {
+          "date": "2004-04-16",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "2004-05-25",
+          "label": "Registered"
+        },
+        {
+          "date": "2006-06-29",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2009-11-10",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2010-02-26",
+          "label": "Clerical Correction"
+        },
+        {
+          "date": "2010-03-01",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2010-04-21",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2013-11-07",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2013-11-07",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2014-07-09",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2014-10-30",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2015-10-21",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2015-10-27",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2018-04-27",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2018-11-23",
+          "label": "Nice Classification Courtesy Letter Sent"
+        },
+        {
+          "date": "2019-05-25",
+          "label": "Renewed"
+        },
+        {
+          "date": "2020-05-15",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2020-05-15",
+          "label": "Security Interest Removed"
+        },
+        {
+          "date": "2020-05-29",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2021-01-27",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2021-01-27",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2021-01-27",
+          "label": "Document Placed on File"
+        },
+        {
+          "date": "2021-02-19",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2021-04-09",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2022-06-14",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2024-12-23",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2025-07-15",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2025-07-16",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2025-07-16",
+          "label": "Security Interest Removed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1168356?lang=eng",
+      "filed": "2003-02-17",
+      "registered": "2004-05-25",
+      "registration_number": "TMA611031"
+    },
+    {
+      "number": "1535567",
+      "name": "STANFIELD'S ESSENTIALS Logo",
+      "status": "REGISTERED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "2011-07-13",
+          "label": "Filed"
+        },
+        {
+          "date": "2011-07-14",
+          "label": "Created"
+        },
+        {
+          "date": "2011-07-18",
+          "label": "Formalized"
+        },
+        {
+          "date": "2012-02-02",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2012-02-06",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2012-04-16",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2012-06-07",
+          "label": "Approved"
+        },
+        {
+          "date": "2012-06-13",
+          "label": "Advertised"
+        },
+        {
+          "date": "2012-09-28",
+          "label": "Allowed"
+        },
+        {
+          "date": "2012-09-28",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "2014-06-27",
+          "label": "Registered"
+        },
+        {
+          "date": "2025-02-26",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2025-04-30",
+          "label": "Agent Changed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1535567?lang=eng",
+      "filed": "2011-07-13",
+      "registered": "2014-06-27",
+      "registration_number": "TMA880931"
+    },
+    {
+      "number": "0792852",
+      "name": "NORTEL NORTHERN TELECOM & DESIGN",
+      "status": "EXPUNGED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "1995-09-15",
+          "label": "Filed"
+        },
+        {
+          "date": "1995-09-27",
+          "label": "Created"
+        },
+        {
+          "date": "1995-10-10",
+          "label": "Formalized"
+        },
+        {
+          "date": "1996-02-20",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "1996-02-29",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "1996-02-29",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "1996-08-09",
+          "label": "Approved"
+        },
+        {
+          "date": "1996-09-18",
+          "label": "Advertised"
+        },
+        {
+          "date": "1996-12-13",
+          "label": "Allowed"
+        },
+        {
+          "date": "1996-12-13",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "1997-03-25",
+          "label": "Registered"
+        },
+        {
+          "date": "2000-01-13",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2001-01-04",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2001-09-25",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2002-05-24",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2010-01-27",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2012-01-11",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2012-03-25",
+          "label": "Renewed"
+        },
+        {
+          "date": "2012-04-11",
+          "label": "Renewal Notice Sent"
+        },
+        {
+          "date": "2013-05-29",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2013-05-29",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2013-06-03",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2013-06-03",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2013-06-27",
+          "label": "Rep for Service Name Changed"
+        },
+        {
+          "date": "2026-02-16",
+          "label": "Expunged - Non-use"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/792852?lang=eng",
+      "filed": "1995-09-15",
+      "registered": "1997-03-25",
+      "registration_number": "TMA473592"
+    },
+    {
+      "number": "0320232",
+      "name": "ROBERTSON SOCKET SCREWS & DESIGN",
+      "status": "REGISTERED",
+      "classes": [
+        6,
+        8
+      ],
+      "actions": [
+        {
+          "date": "1969-02-26",
+          "label": "Filed"
+        },
+        {
+          "date": "1980-04-11",
+          "label": "Registered"
+        },
+        {
+          "date": "1995-04-11",
+          "label": "Renewed"
+        },
+        {
+          "date": "2007-06-28",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2010-04-11",
+          "label": "Renewed"
+        },
+        {
+          "date": "2017-02-28",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2019-11-18",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2024-10-21",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2024-10-21",
+          "label": "Adjusted Renewal Fee Received"
+        },
+        {
+          "date": "2025-01-16",
+          "label": "Nice Class(es) Acceptance Letter Sent"
+        },
+        {
+          "date": "2025-04-11",
+          "label": "Renewed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/320232?lang=eng",
+      "filed": "1969-02-26",
+      "registered": "1980-04-11",
+      "registration_number": "TMA242960"
+    },
+    {
+      "number": "0344307",
+      "name": "ROBERTSON",
+      "status": "REGISTERED",
+      "classes": [
+        6,
+        8
+      ],
+      "actions": [
+        {
+          "date": "1971-07-09",
+          "label": "Filed"
+        },
+        {
+          "date": "1976-03-26",
+          "label": "Registered"
+        },
+        {
+          "date": "1991-03-26",
+          "label": "Renewed"
+        },
+        {
+          "date": "2006-03-26",
+          "label": "Renewed"
+        },
+        {
+          "date": "2007-06-28",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2017-02-28",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2019-11-18",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2021-03-16",
+          "label": "Adjusted Renewal Fee Received"
+        },
+        {
+          "date": "2021-03-26",
+          "label": "Renewed"
+        },
+        {
+          "date": "2021-04-22",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2021-08-11",
+          "label": "Nice Class(es) Acceptance Letter Sent"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/344307?lang=eng",
+      "filed": "1971-07-09",
+      "registered": "1976-03-26",
+      "registration_number": "TMA212900"
+    },
+    {
+      "number": "0320233",
+      "name": "ROBERTSON SCRULOX SCREWS & DESIGN",
+      "status": "REGISTERED",
+      "classes": [
+        6,
+        8
+      ],
+      "actions": [
+        {
+          "date": "1969-02-26",
+          "label": "Filed"
+        },
+        {
+          "date": "1980-04-11",
+          "label": "Registered"
+        },
+        {
+          "date": "1995-04-11",
+          "label": "Renewed"
+        },
+        {
+          "date": "2007-06-28",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2010-04-11",
+          "label": "Renewed"
+        },
+        {
+          "date": "2017-02-28",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2019-11-18",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2024-10-21",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2024-10-21",
+          "label": "Adjusted Renewal Fee Received"
+        },
+        {
+          "date": "2025-01-15",
+          "label": "Nice Class(es) Acceptance Letter Sent"
+        },
+        {
+          "date": "2025-04-11",
+          "label": "Renewed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/320233?lang=eng",
+      "filed": "1969-02-26",
+      "registered": "1980-04-11",
+      "registration_number": "TMA242961"
     }
   ]
 }

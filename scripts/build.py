@@ -11,7 +11,6 @@ from refresh import ATTRIBUTION, TERMS, ROOT, load_roster, source_url
 from search_metadata import add_search_metadata
 
 BASE = 'https://coolcode.ca/trademarktrail/'
-FEATURE = '2090183'
 MILESTONES = {'Filed','Advertised','Registered','Renewed','Opposed','Abandoned','Withdrawn',
               'Expunged','Expunged - Failure to Renew','Proposed Opposition','Change of Title Registered'}
 
@@ -105,31 +104,31 @@ def summary(r):
 
 def comparison(records):
     by_id={r['number']:r for r in records}
-    a=by_id.get(FEATURE,records[0])
+    a=records[0]
     b=by_id.get(a.get('compare_with')) or next((r for r in records if r is not a),a)
     def ctrl(name,label,selected):
         options=''.join(f'<option value="{r["number"]}"'+(' selected' if r['number']==selected else '')+f'>{sub(number_label(r))}</option>' for r in records)
         return f'<label>{label}<select name="{name}">{options}</select></label>'
-    return ('<section id="compare"><h2>Compare two applications</h2><p>Choose two filings to compare their status and key dates.</p>'
+    return ('<section id="compare"><h2>Compare two applications</h2><p>Choose two filings to compare what they cover, their status and key dates.</p>'
             '<form data-compare hidden>'+ctrl('a','First mark',a['number'])+ctrl('b','Second mark',b['number'])+'</form>'
             '<div class="scroll" tabindex="0" aria-label="Trademark comparison"><table><caption>Dates and status from the register</caption>'
             '<thead><tr><th>Record</th><th data-field="name">'+link('records/'+a['number']+'/',number_label(a))+'</th>'
             '<th data-field="name">'+link('records/'+b['number']+'/',number_label(b))+'</th></tr></thead><tbody>'
             +''.join(f'<tr><th scope="row">{label}</th>'+''.join(f'<td data-field="{field}">{sub(r.get(field) or "Unlisted")}</td>' for r in (a,b))+'</tr>'
-                     for field,label in [('status','CIPO status'),('filed','Filed'),('advertised','First advertised'),('registered','Registered'),('registration_number','Registration number')])
+                     for field,label in [('scope','Goods or services (summary)'),('status','CIPO status'),('filed','Filed'),('advertised','First advertised'),('registered','Registered'),('registration_number','Registration number')])
             +'</tbody></table></div></section>')
 
 
 def overview(edition,records):
-    feat=next((r for r in records if r['number']==FEATURE),records[0])
+    feat=records[0]
     return ('<div class="hero"><div><h1>Follow a Canadian trademark</h1>'
             '<p class="lead">See when a mark was filed, advertised or registered. Pick a record for its timeline or compare two applications side by side.</p>'
             '<p class="actions">'+link('#records','Find a trademark','primary')+' '+link('#compare','Compare marks','secondary')+'</p></div>'
-            '<aside><p class="mono">Application '+feat['number']+'</p><h2>'+sub(feat['name'])+'</h2><p>'+sub(summary(feat))+'</p>'
+            '<aside><p class="mono">Application '+feat['number']+'</p><h2>'+sub(feat['name'])+'</h2><p>'+sub(feat.get('intro') or feat['scope'])+'</p><p>'+sub(summary(feat))+'</p>'
             +link('records/'+feat['number']+'/','Read the timeline →')+'</aside></div>'
             '<section id="records"><h2>Explore the register records</h2><p>'+str(len(records))+' selected applications · CIPO checked '+display_date(edition['checked_at'])+'.</p>'
             +catalogue(records,'records/')+'</section>'+comparison(records)+
-            '<section><h2>Have another application number?</h2><form data-lookup hidden><label>CIPO application number<input name="number" placeholder="2090183" inputmode="numeric" required></label>'
+            '<section><h2>Have another application number?</h2><form data-lookup hidden><label>CIPO application number<input name="number" placeholder="'+feat['number']+'" inputmode="numeric" required></label>'
             '<button>Open official record</button></form><p class="small">A lookup opens CIPO. Searches and comparisons within this collection stay in your browser.</p>'
             +link('https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng','Search all trademarks on CIPO')+'</section>')
 
@@ -162,8 +161,6 @@ def history(r,records,checked):
         body+='<p>'+link('../'+other['number']+'/',number_label(other))+' · '+link('../../?a='+number+'&b='+other['number']+'#compare','Compare these two applications')+'</p>'
     else:
         body+='<p>'+link('../../?a='+number+'#compare','Compare this application with another mark')+'</p>'
-    if number==FEATURE:
-        body+='<p>Follow the dates on the website and licensing notices in '+link('https://coolcode.ca/domain-biography/records/truenorth-bet/','Domain Biography')+' and '+link('https://coolcode.ca/gamblingregulatorwatch/records/true-north-88b4e0aad9/','Gambling Regulator Watch')+'. The mark and gaming authorization have separate records.</p>'
     if r['topic']=='Food and drink':
         body+='<p>'+link('https://coolcode.ca/maplelabel/','Check Canadian origin claims for named products in Maple Label')+'. Product origin is a separate question from trademark registration.</p>'
     if r['topic']=='Space and robotics':
@@ -199,7 +196,7 @@ def build(root=ROOT):
             route='records/'+rec['number']+'/'
             write(stage/route/'index.html',page(route,*history(rec,records,checked),tool))
             routes.append(route)
-        compact=[{k:r.get(k) for k in ('number','name','status','filed','advertised','registered','registration_number')} for r in records]
+        compact=[{k:r.get(k) for k in ('number','name','scope','status','filed','advertised','registered','registration_number')} for r in records]
         write(stage/'data/compare.json',json.dumps({'checked_at':checked,'attribution':ATTRIBUTION,'licence':TERMS,'records':compact},ensure_ascii=False)+'\n')
         write(stage/'data/status.json',json.dumps({'checked_at':checked,'record_count':len(records),'actions':sum(len(r['actions']) for r in records)},indent=2)+'\n')
         sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
