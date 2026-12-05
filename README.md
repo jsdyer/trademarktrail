@@ -3,7 +3,7 @@
 [Open Trademark Trail](https://coolcode.ca/trademarktrail/) to follow a Canadian trademark through the action history published by the Canadian Intellectual Property Office (CIPO). Search the reviewed collection by mark, application number, registration number or subject. You can send the same text to the national CIPO search or open any application number directly on CIPO.
 
 <!-- coolcode:guide -->
-The CoolCode search covers selected applications. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation.
+The CoolCode search covers selected applications. Sort by filing date or narrow the results by Nice class, which groups goods and services. Choose Unlisted for records without a published class in this collection. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation.
 <!-- /coolcode:guide -->
 
 ## Read the source record

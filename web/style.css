@@ -11,3 +11,35 @@
 .national-links{display:grid;gap:.5rem;overflow-wrap:anywhere}
 #records,#compare{scroll-margin-top:.5rem}
 @media(max-width:650px){.filters label:first-child{flex-basis:100%}.national{padding:.85rem}.examples button,.pairs a{min-height:2.7rem;display:inline-flex;align-items:center}}
+
+/* Filing tabs and dated register entries */
+:root{--paper:#fcfaf6;--ink:#261b37;--accent:#552883;--line:#d7cbe3;--muted:#584764}
+header{background:#412364;border-bottom:4px solid #ffd05e}
+header a{color:#fff}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font-size:1.6rem}
+.brand::before{content:"";width:3.5rem;height:3.5rem;background:url(folio.svg) center/contain}
+header :focus-visible{outline-color:#ffd05e}
+.hero h1{margin-top:0;font-size:clamp(2.4rem,5vw,4.1rem)}
+.hero aside,.panel,.national{background:#f1eafb;border-color:var(--accent)}
+.hero aside{position:relative;margin:2rem .45rem .45rem 0;background:#ffdf8a;border:0;border-radius:0 .6rem .6rem .6rem;box-shadow:.4rem .4rem 0 #412364}
+.hero aside::before{content:"";position:absolute;bottom:calc(100% - 1px);left:0;width:42%;height:1.2rem;background:inherit;border-radius:.6rem 1rem 0 0}
+.hero aside .mono{margin-top:0;color:var(--ink)}
+.hero aside a{font-weight:bold}
+.finder{padding:1rem;background:white;border:1px solid var(--line);border-top:4px solid var(--accent)}
+.filters label{flex:1 1 8rem}
+.filters label:first-child{flex-basis:16rem}
+input,select,.examples button,.pairs a{border-color:#9682a7}
+.card{display:flex;flex-direction:column;background:white;border-radius:.45rem;border-top:4px solid var(--accent);padding:0 1rem 1rem}
+.card .mono{background:#f1eafb;padding:.6rem 1rem;margin:0 -1rem .7rem}
+.card h3{font-size:1.55rem}
+.cardend{margin-top:auto;border-top:1px solid var(--line);padding-top:.65rem;font-weight:650}
+.timeline{border-color:var(--accent)}
+.timeline li{position:relative}
+.timeline li::before{content:"";width:.65rem;height:.65rem;border:2px solid var(--accent);background:#ffd05e;border-radius:50%;position:absolute;left:-.53rem;top:.75rem}
+thead,.state{color:var(--accent)}
+thead{background:#f1eafb}
+@media(max-width:650px){
+ .hero aside{margin-top:1.3rem}
+ .brand::before{height:2.6rem;width:2.6rem}
+ .filters label,.filters label:first-child{flex-basis:100%}
+}

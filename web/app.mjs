@@ -6,10 +6,23 @@ const filters = $('[data-filter]');
 if (filters) {
   const cards = [...document.querySelectorAll('[data-mark]')];
   const fields = filters.elements;
+  let lastOrder = '';
   function filter() {
+    const order=fields.sort.value;
+    if (order!==lastOrder) {
+      // Start from the permanent alphabetical order so tied dates stay stable.
+      const sorted=[...cards];
+      if (order) sorted.sort((a,b)=>{
+        const x=a.dataset.filed, y=b.dataset.filed;
+        if (!x || !y) return Number(!x)-Number(!y);
+        return order==='old' ? x.localeCompare(y) : y.localeCompare(x);
+      });
+      $('.cards').append(...sorted);
+      lastOrder=order;
+    }
     let count = 0;
     for (const card of cards) {
-      card.hidden = !matches(card.dataset,fields.q.value,fields.status.value,fields.topic.value);
+      card.hidden = !matches(card.dataset,fields.q.value,fields.status.value,fields.topic.value,fields.nice.value);
       if (!card.hidden) count++;
     }
     const q = fields.q.value.trim();
@@ -31,7 +44,7 @@ if (filters) {
       direct.textContent = 'Open application ' + q + ' directly at CIPO';
     } else direct.removeAttribute('href');
     const total = cards.length.toLocaleString('en-CA');
-    const filtered = fields.status.value || fields.topic.value;
+    const filtered = fields.status.value || fields.topic.value || fields.nice.value;
     const message = count ? 'Showing ' + count + ' of ' + total + ' selected applications.'
       : 'No match among these ' + total + ' selected applications' + (filtered ? ' with these filters' : '') +
         '. ' + (filtered ? 'Try clearing the filters. ' : '') + 'Other applications may exist in the national database.';
@@ -39,20 +52,20 @@ if (filters) {
     for (const button of filters.querySelectorAll('[data-example]')) {
       button.setAttribute('aria-pressed',String(!filtered && q === button.dataset.example));
     }
-    for (const key of ['q','topic','status']) {
+    for (const key of ['q','topic','status','nice','sort']) {
       if (fields[key].value) url.searchParams.set(key,fields[key].value);
       else url.searchParams.delete(key);
     }
     url.hash=location.hash;
     history.replaceState(null,'',url);
   }
-  for (const key of ['q','topic','status']) fields[key].value = url.searchParams.get(key) || '';
+  for (const key of ['q','topic','status','nice','sort']) fields[key].value = url.searchParams.get(key) || '';
   filters.hidden = false;
   filters.addEventListener('click',event=>{
     const button=event.target.closest('[data-example]');
     if (!button) return;
     fields.q.value=button.dataset.example;
-    fields.status.value=fields.topic.value='';
+    fields.status.value=fields.topic.value=fields.nice.value='';
     filter();
   });
   filters.addEventListener('input',filter);

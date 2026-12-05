@@ -44,6 +44,7 @@ def page(route, title, desc, body, tool):
     content=f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{sub(title)} · CoolCode</title><meta name="description" content="{sub(desc)}">{tags}
+<link rel="icon" type="image/svg+xml" href="{prefix}folio.svg"><meta name="theme-color" content="#412364">
 <link rel="stylesheet" href="{prefix}style.css"><script type="module" src="{prefix}app.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="trademarktrail"><a class="skip" href="#main">Skip to content</a>
@@ -76,6 +77,8 @@ NATIONAL = 'https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng'
 def find_form(records):
     def options(key):
         return ''.join(f'<option value="{sub(i)}">{sub(i)}</option>' for i in sorted({r[key] for r in records}))
+    classes = sorted({int(n) for r in records for n in r["classes"]})
+    class_options = "".join(f'<option value="{n}">Class {n}</option>' for n in classes)
     examples = ('Donair', 'TIMBITS', 'CANADARM', 'BLUENOSE', 'Robertson', 'Nanaimo')
     buttons = ''.join(f'<button type="button" data-example="{sub(q)}">{sub(q)}</button>' for q in examples
                       if any(q.casefold() in r['name'].casefold() for r in records))
@@ -83,10 +86,12 @@ def find_form(records):
             '<div class="filters"><label>Find a mark or number<input name="q" type="search" maxlength="500" placeholder="Try a brand, product or number"></label>'
             f'<label>Topic<select name="topic"><option value="">All topics</option>{options("topic")}</select></label>'
             f'<label>CIPO status<select name="status"><option value="">All statuses</option>{options("status")}</select></label>'
+            f'<label>Nice class<select name="nice"><option value="">Any class</option>{class_options}<option value="missing">Unlisted</option></select></label>'
+            '<label>Order by<select name="sort"><option value="">Mark name</option><option value="new">Newest filing</option><option value="old">Oldest filing</option></select></label>'
             '<button type="reset">Clear</button></div><p data-matches role="status"></p></form>'
             '<div class="national"><div><strong>Looking beyond this collection?</strong>'
             '<p class="small">Open the Canadian Intellectual Property Office (CIPO) to search its national database. '
-            'The link sends your search text to CIPO when you open it. Topic and status filters apply only here.</p>'
+            'The link sends your search text to CIPO when you open it. Filters apply only here. Nice classes group goods and services. Some records have no listed class.</p>'
             f'<a data-blank hidden href="{NATIONAL}">Open a blank CIPO search</a></div>'
             f'<div class="national-links"><a class="primary" data-national href="{NATIONAL}">Search all of Canada at CIPO</a>'
             '<a data-number hidden></a></div></div>')
@@ -98,9 +103,10 @@ def catalogue(records,prefix):
         search=' '.join(map(str,[r['name'],r['number'],r.get('registration_number',''),r['topic'],r['scope']]))
         # Also match applications typed without leading zeroes.
         search += ' ' + str(int(r['number']))
-        attrs=' '.join(f'data-{k}="{sub(v)}"' for k,v in [('search',search),('status',r['status']),('topic',r['topic'])])
+        attrs=' '.join(f'data-{k}="{sub(v)}"' for k,v in [('filed',r.get('filed') or ''),('classes',' '.join(map(str,r['classes'])) or 'missing'),('search',search),('status',r['status']),('topic',r['topic'])])
         cards.append(f'<li class="card" data-mark {attrs}><span class="mono">No. {r["number"]} · {sub(r["topic"])}</span>'
                      f'<h3>{row_link(r,prefix)}</h3><p>{sub(r["scope"])}</p>'
+                     + ('<p class="small">Nice classes · '+', '.join(map(str,r['classes']))+'</p>' if r['classes'] else '')
                      + (f'<p class="small">Registration {sub(r["registration_number"])}</p>' if r.get('registration_number') else '')
                      + f'<p class="cardend">{sub(r["status"])} · filed {fmt(r.get("filed"))}</p></li>')
     return find_form(records)+ '<ul class="cards">'+''.join(cards)+'</ul>'

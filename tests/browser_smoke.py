@@ -50,6 +50,16 @@ def run():
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     assert page.get_by_role('link',name='Find a trademark').bounding_box()['y']<650
                 page.screenshot(path=str(shots/'mobile.png'))
+                page.get_by_label('Nice class').select_option('9')
+                page.get_by_label('Order by').select_option('new')
+                page.reload()
+                cards=page.locator('[data-mark]:visible')
+                expect(cards).to_have_count(sum(9 in r['classes'] for r in records.values()))
+                dates=cards.evaluate_all('rows => rows.map(row => row.dataset.filed)')
+                assert dates==sorted(dates,reverse=True)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.get_by_role('button',name='Clear').click()
+                expect(cards).to_have_count(len(records))
                 # Search transfers only on a deliberate click. Capture the outgoing
                 # navigation locally so CI does not depend on the national service.
                 sent=[]

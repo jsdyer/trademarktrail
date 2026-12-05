@@ -1,7 +1,8 @@
 export function fold(value) {
   return (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 }
-export function matches(row, query, status, topic) {
+export function matches(row, query, status, topic, nice) {
+  if (nice && !(row.classes || "").split(" ").includes(nice)) return false;
   const normalized = fold(query).replace(/^(tma)?([0-9, ]+)$/, (_,prefix,digits)=>(prefix || '') + digits.replace(/[, ]/g,''));
   return fold(row.search).includes(normalized) && (!status || row.status === status) && (!topic || row.topic === topic);
 }
