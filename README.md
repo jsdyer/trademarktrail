@@ -12,6 +12,8 @@ The [numbered record directory](https://coolcode.ca/trademarktrail/records/) and
 
 The page distinguishes the observed CIPO status from dated actions. Class numbers appear where CIPO explicitly lists them alongside goods or services. Filing and registration dates use the biographical fields or, when absent, their first matching entry in the dated action history. Unlisted means neither provided the date. The chronology uses the action date column. Due dates, agents, personal addresses and artwork are excluded.
 
+The directory status chart counts each selected application once. Choosing a status clears other search terms and filters the cards. Where the roster supplies a comparison partner, each card links directly to that pair. These shares describe only this collection.
+
 Typing filters the saved cards in the browser. The page puts filters and selected numbers in the URL for sharing, so anyone with that link can see them. No match here only means no selected application matched those filters.
 
 Following the national link opens CIPO’s own search with the text in its All field. CIPO handles the results, limits and search syntax. Topic and status filters stay on CoolCode. The separate number link opens a single CIPO application. If the national search format changes, use the blank search link and paste the text directly. To verify the handoff, search COFFEE CRISP in CIPO’s All field and compare the resulting URL with the link from this tool. CIPO currently encodes its JSON before adding it as the payload parameter. Keep the settings in `web/model.mjs` aligned with that form.

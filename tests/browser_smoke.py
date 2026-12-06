@@ -77,6 +77,17 @@ def run():
                 query=parse_qs(urlparse(sent[0]).query)
                 assert json.loads(unquote(query['payload'][0]))['textfield1']=='Absent brand & café'
                 page.goto(base+'records/')
+                choices=page.locator('[data-status-choice]')
+                assert sum(int(n) for n in choices.locator('strong').all_text_contents()) == len(records)
+                choices.first.click()
+                selected=choices.first.get_attribute('data-status-choice')
+                expect(page.get_by_label('CIPO status')).to_have_value(selected)
+                expect(page.locator('[data-mark]:visible')).to_have_count(sum(r['status']==selected for r in records.values()))
+                page.get_by_role('button',name='Clear').click()
+                page.locator('[data-related-pair] a').first.click()
+                expect(page.locator('[data-compare]')).to_be_visible()
+                assert '#compare' in page.url
+                page.goto(base+'records/')
                 page.get_by_label('Find a mark or number').fill('0,871,883')
                 expect(page.locator('[data-mark]:visible')).to_have_count(1)
                 expect(page.locator('[data-number]')).to_have_attribute('href','https://ised-isde.canada.ca/cipo/trademark-search/871883?lang=eng')

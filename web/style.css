@@ -43,3 +43,13 @@ thead{background:#f1eafb}
  .brand::before{height:2.6rem;width:2.6rem}
  .filters label,.filters label:first-child{flex-basis:100%}
 }
+
+.status-summary { margin:1rem 0; padding:1rem; background:white; border:1px solid var(--line); border-radius:.5rem }
+.status-summary h2,.status-summary p { margin:.25rem 0 }
+.status-summary ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.45rem; padding:0; margin:.7rem 0 }
+.status-summary button { width:100%; display:grid; grid-template-columns:1fr auto; align-items:center; gap:.5rem; font-size:.85rem; text-align:left; padding:.65rem; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:.35rem }
+.status-summary button:disabled { opacity:1; cursor:auto }
+.status-summary button:enabled:hover { border-color:var(--accent); background:#f1eafb }
+.status-summary strong { font-size:1.15rem }
+.status-track { grid-column:1/-1; background:#e8e1ed }
+.status-track span { display:block; height:.42rem; background:var(--accent) }

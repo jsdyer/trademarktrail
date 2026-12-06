@@ -99,16 +99,22 @@ def find_form(records):
 
 def catalogue(records,prefix):
     cards=[]
+    by_id={r['number']:r for r in records}
     for r in sorted(records,key=lambda r:(r['name'].casefold(),r['number'])):
         search=' '.join(map(str,[r['name'],r['number'],r.get('registration_number',''),r['topic'],r['scope']]))
         # Also match applications typed without leading zeroes.
         search += ' ' + str(int(r['number']))
         attrs=' '.join(f'data-{k}="{sub(v)}"' for k,v in [('filed',r.get('filed') or ''),('classes',' '.join(map(str,r['classes'])) or 'missing'),('search',search),('status',r['status']),('topic',r['topic'])])
+        other = by_id.get(r.get('compare_with'))
+        paired = ''
+        if other:
+            dest = ('../' if prefix == './' else '') + '?' + urlencode(dict(a=r['number'], b=other['number'])) + '#compare'
+            paired = f'<p data-related-pair hidden>{link(dest, "Compare with " + number_label(other))}</p>'
         cards.append(f'<li class="card" data-mark {attrs}><span class="mono">No. {r["number"]} · {sub(r["topic"])}</span>'
                      f'<h3>{row_link(r,prefix)}</h3><p>{sub(r["scope"])}</p>'
                      + ('<p class="small">Nice classes · '+', '.join(map(str,r['classes']))+'</p>' if r['classes'] else '')
                      + (f'<p class="small">Registration {sub(r["registration_number"])}</p>' if r.get('registration_number') else '')
-                     + f'<p class="cardend">{sub(r["status"])} · filed {fmt(r.get("filed"))}</p></li>')
+                     + f'<p class="cardend">{sub(r["status"])} · filed {fmt(r.get("filed"))}</p>{paired}</li>')
     return find_form(records)+ '<ul class="cards">'+''.join(cards)+'</ul>'
 
 
@@ -154,6 +160,24 @@ def comparison(records):
             +''.join(f'<tr><th scope="row">{label}</th>'+''.join(f'<td data-field="{field}">{sub(r.get(field) or "Unlisted")}</td>' for r in (a,b))+'</tr>'
                      for field,label in [('scope','Goods or services (summary)'),('status','CIPO status'),('filed','Filed'),('advertised','First advertised'),('registered','Registered'),('registration_number','Registration number')])
             +'</tbody></table></div></section>')
+
+
+def directory_intro(records, checked):
+    from collections import Counter
+    counts = Counter(r['status'] for r in records)
+    bars = ''.join(
+        f'<li><button type="button" data-status-choice="{sub(status)}" disabled>'
+        f'<span>{sub(status)}</span><strong>{count}</strong>'
+        f'<span class="status-track" aria-hidden="true"><span style="width:{100*count/len(records):.3f}%"></span></span>'
+        '</button></li>' for status, count in counts.most_common()
+    )
+    return ('<h1>Search Canadian trademark histories</h1>'
+            '<p class="lead">Find a filing by name or number. Open its timeline to see what CIPO recorded at each step.</p>'
+            f'<p>{len(records):,} selected applications · checked {display_date(checked)} · '
+            +link(NATIONAL,'Search the full Canadian Trademarks Database')+'</p>'
+            '<section class="status-summary"><h2>Status in this collection</h2>'
+            '<p>Each application counts once. A name can have several filings with different outcomes.</p>'
+            f'<ul>{bars}</ul><p data-status-help hidden>Choose a status to start a new search below.</p></section>')
 
 
 def overview(edition,records):
@@ -223,10 +247,9 @@ def build(root=ROOT):
         shutil.copytree(root/'web',stage)
         write(stage/'index.html',page('','Explore selected Canadian trademarks and search the CIPO register',tool['description'],overview(edition,records),tool))
         routes=['records/']
-        directory=('''<h1>Canadian trademark histories</h1><p class="lead">Try COFFEE CRISP. Two applications for ice cream had different outcomes. Open each name to follow the dates in the Canadian Intellectual Property Office records.</p>'''
-                   +'<p>'+str(len(records))+' selected applications · checked '+display_date(checked)
-                   +'</p>'+catalogue(records,'./'))
-        write(stage/'records/index.html',page('records/','Canadian trademark histories from COFFEE CRISP to CANADARM','Search selected Canadian trademarks by name or number. Compare filings for the same name, follow changes in status and open the official CIPO records.',directory,tool))
+        directory=directory_intro(records,checked)+catalogue(records,'./')
+        write(stage/'records/index.html',page('records/','Canadian trademark search and application histories',
+              f'Search {len(records):,} selected Canadian trademark filings by name, number or status. See dated CIPO actions, compare applications and open the national register.',directory,tool))
         for rec in records:
             route='records/'+rec['number']+'/'
             write(stage/route/'index.html',page(route,*history(rec,records,checked),tool))

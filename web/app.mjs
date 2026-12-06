@@ -60,6 +60,18 @@ if (filters) {
     history.replaceState(null,'',url);
   }
   for (const key of ['q','topic','status','nice','sort']) fields[key].value = url.searchParams.get(key) || '';
+  for (const pair of document.querySelectorAll('[data-related-pair]')) pair.hidden=false;
+  for (const button of document.querySelectorAll('[data-status-choice]')) {
+    button.disabled=false;
+    button.addEventListener('click',()=>{
+      fields.q.value=fields.topic.value=fields.nice.value='';
+      fields.status.value=button.dataset.statusChoice;
+      filter();
+      fields.status.focus({preventScroll:true});
+      filters.scrollIntoView();
+    });
+  }
+  if ($('[data-status-help]')) $('[data-status-help]').hidden=false;
   filters.hidden = false;
   filters.addEventListener('click',event=>{
     const button=event.target.closest('[data-example]');
