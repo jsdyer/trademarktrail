@@ -70,3 +70,19 @@ thead{background:#f1eafb}
 .fee-key::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.5rem}
 .fee-years ul{padding-left:1.3rem}
 @media(max-width:43rem){#fee-tool,.fee-years{grid-template-columns:minmax(0,1fr)}}
+
+.story-nav { gap:.5rem 1rem; margin:1.2rem 0; }
+.story-nav a { padding-block:.35rem; font-weight:650; }
+.story-nav.picks { padding:.7rem 1rem; background:#f1eafb; border-left:4px solid var(--accent); }
+.story { scroll-margin-top:1rem; }
+.story:target { border-top:4px solid var(--accent); }
+.story>p { max-width:72ch; }
+.story ol { padding:0; list-style:none; }
+.story li { display:grid; grid-template-columns:12rem 1fr 12rem; gap:.6rem 1rem; padding:1rem; border-left:3px solid #cbab59; background:white; margin:.35rem 0; overflow-wrap:anywhere; }
+.story li .mono { color:var(--ink); }
+.story .secondary { margin:0 .8rem .5rem 0; }
+@media (max-width:760px) {
+  .story li { grid-template-columns:minmax(0,1fr); }
+  .story li div:last-child br { display:none; }
+  .story li div:last-child a { display:inline-block; margin-left:.75rem; }
+}

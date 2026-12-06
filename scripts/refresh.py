@@ -80,12 +80,14 @@ def parse_record(raw, number):
     result = dict(number=number, name=name, status=labels['CIPO Status'], classes=classes,
                   actions=sorted(actions, key=lambda a:a['date']), source=source_url(number))
     for key, output in (('Filed', 'filed'), ('Registered', 'registered')):
-        # Some older records list these dates only in the dated action history.
-        observed = labels.get(key) or next(
-            (action['date'] for action in result['actions'] if action['label'] == key), None
-        )
-        if observed:
-            result[output] = date_day(observed)
+        # The register can disagree with its own action history. Preserve both
+        # observations and keep comparisons aligned with the displayed timeline.
+        bio = labels.get(key)
+        action_day = next((a['date'] for a in result['actions'] if a['label'] == key), None)
+        if bio and action_day and date_day(bio) != action_day:
+            result.setdefault('date_conflicts', {})[output] = date_day(bio)
+        if action_day or bio:
+            result[output] = date_day(action_day or bio)
     if labels.get('Registration number'):
         result['registration_number'] = labels['Registration number']
     return result

@@ -24,6 +24,12 @@ class TestRecords(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_record(SAMPLE,'9990002')
 
+    def test_conflicting_date_retains_both_observations(self):
+        raw=SAMPLE.replace(b'<h3>Agent</h3></div><div>Private Street',b'<h3>Filed</h3></div><div>1907-01-09')
+        r=parse_record(raw,'9990001')
+        self.assertEqual(r['filed'],'2022-01-01')
+        self.assertEqual(r['date_conflicts'],{'filed':'1907-01-09'})
+
     def test_validation_retains_previous_complete_edition(self):
         with TemporaryDirectory() as folder:
             p=Path(folder)/'register.json'
@@ -46,8 +52,14 @@ class TestRecords(unittest.TestCase):
             build(root)
             xml=ElementTree.parse(root/'dist/sitemap.xml')
             urls=[e.text for e in xml.findall('.//{*}loc')]
-            self.assertEqual(len(urls),len(rows)+2)
+            self.assertEqual(len(urls),len(rows)+3)
             self.assertIn("https://coolcode.ca/trademarktrail/fees/",urls)
+            self.assertIn("https://coolcode.ca/trademarktrail/highlights/",urls)
+            stories=(root/'dist/highlights/index.html').read_text()
+            self.assertIn('id="bluenose"',stories)
+            self.assertIn('../records/0234232/',stories)
+            self.assertIn('trademark-search/234232?lang=eng',stories)
+            self.assertIn('?a=0170580&amp;b=0234232#compare',stories)
             url='https://coolcode.ca/trademarktrail/records/9990001/'
             self.assertIn(url,urls)
             text=(root/'dist/records/9990001/index.html').read_text()

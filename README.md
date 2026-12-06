@@ -7,11 +7,17 @@ The CoolCode search covers selected applications. Sort by filing date or narrow 
 The fee comparison uses the number of distinct Nice classes on a selected record. Compare the cost of one hypothetical application or renewal across payment years. Published rates cannot reveal what the owner paid.
 <!-- /coolcode:guide -->
 
+## Canadian trademark highlights
+
+[Browse the highlights](https://coolcode.ca/trademarktrail/highlights/). Try BLUENOSE for fishing nets, rum and wine, or compare the two Hockey Night in Canada designs filed on April 8, 2024. Each story opens the individual timelines, the original CIPO records and a two-application comparison. The listed goods describe the filing. They cannot establish sales or a connection between applicants.
+
+Edit `scripts/highlights.py` to add a comparison. Keep each published anchor stable, check the wording against the numbered register entries and use at least two distinct applications in the roster. The first two open side by side. The build derives status and dates from the refreshed register and checks every reference.
+
 ## Read the source record
 
 The [numbered record directory](https://coolcode.ca/trademarktrail/records/) and every timeline work without JavaScript. JavaScript enables local search, filters, direct CIPO lookup and shareable two-application comparisons. Some names appear more than once with different application numbers. This is a curated collection, and the page links to the [national register search](https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng).
 
-The page distinguishes the observed CIPO status from dated actions. Class numbers appear where CIPO explicitly lists them alongside goods or services. Filing and registration dates use the biographical fields or, when absent, their first matching entry in the dated action history. Unlisted means neither provided the date. The chronology uses the action date column. Due dates, agents, personal addresses and artwork are excluded.
+The page distinguishes the observed CIPO status from dated actions. Class numbers appear where CIPO explicitly lists them alongside goods or services. Filing and registration dates use the first matching dated action, falling back to the biographical fields. If the two disagree, the timeline flags the discrepancy and shows both dates. Unlisted means neither provided the date. The chronology uses the action date column. Due dates, agents, personal addresses and artwork are excluded.
 
 The directory status chart counts each selected application once. Choosing a status clears other search terms and filters the cards. Where the roster supplies a comparison partner, each card links directly to that pair. These shares describe only this collection.
 

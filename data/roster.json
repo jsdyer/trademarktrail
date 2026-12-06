@@ -32,7 +32,8 @@
   {
     "number": "0170580",
     "topic": "Fishing",
-    "scope": "Fishing nets, twine and cordage for commercial or industrial purposes."
+    "scope": "Fishing nets, twine and cordage for commercial or industrial purposes.",
+    "compare_with": "0234232"
   },
   {
     "number": "0197491",
@@ -136,5 +137,77 @@
     "topic": "Hardware",
     "scope": "Screws and screwdrivers.",
     "compare_with": "0320232"
+  },
+  {
+    "number": "0357653",
+    "topic": "Broadcasting",
+    "scope": "Radio and television programs, an interactive video cassette and board games.",
+    "compare_with": "2320156"
+  },
+  {
+    "number": "2320156",
+    "topic": "Broadcasting",
+    "scope": "Includes smartphone covers, laptop bags and downloadable interactive video games.",
+    "compare_with": "0357653"
+  },
+  {
+    "number": "2320155",
+    "topic": "Broadcasting",
+    "scope": "Includes tablet covers, decorative magnets and downloadable interactive video games.",
+    "compare_with": "2320156"
+  },
+  {
+    "number": "0234232",
+    "topic": "Food and drink",
+    "scope": "Rum, distilled spirits and other listed alcoholic beverages.",
+    "compare_with": "0170580"
+  },
+  {
+    "number": "1730080",
+    "topic": "Food and drink",
+    "scope": "Wines.",
+    "compare_with": "0234232"
+  },
+  {
+    "number": "0470014",
+    "topic": "Food and drink",
+    "scope": "Rum. The design includes English and French wording.",
+    "compare_with": "0234232"
+  },
+  {
+    "number": "2117654",
+    "topic": "Retail",
+    "scope": "Department store services, including online retail.",
+    "compare_with": "2137493"
+  },
+  {
+    "number": "2137493",
+    "topic": "Retail",
+    "scope": "Includes hats, athletic clothing, footwear and retail services.",
+    "compare_with": "2117654"
+  },
+  {
+    "number": "1282771",
+    "topic": "Fundraising",
+    "scope": "Includes charitable fundraising, books, T-shirts, sweatshirts and hats.",
+    "compare_with": "0462067"
+  },
+  {
+    "number": "0462067",
+    "topic": "Books and film",
+    "scope": "Printed publications.",
+    "compare_with": "1282771"
+  },
+  {
+    "number": "2033324",
+    "topic": "Communications",
+    "scope": "Includes downloadable cybersecurity software and mass notification services.",
+    "compare_with": "1198574"
+  },
+  {
+    "number": "1908892",
+    "topic": "Communications",
+    "scope": "Includes hardware and software design and online computer security software services.",
+    "compare_with": "2033324"
   }
 ]

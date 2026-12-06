@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 import shutil
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
+from highlights import STORIES
 from fees import class_count, fee_page
 from refresh import ATTRIBUTION, TERMS, ROOT, load_roster, source_url
 from search_metadata import add_search_metadata
@@ -50,6 +51,7 @@ def page(route, title, desc, body, tool):
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="trademarktrail"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap mast"><a class="brand" href="{prefix}">Trademark Trail</a><nav aria-label="Site">
+<a href="{prefix}highlights/">Highlights</a>
 <a href="{prefix}records/">Selected records</a><a href="{prefix}fees/">Trademark fees</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav></div></header>
 <main id="main" class="wrap">{body}</main><footer><div class="wrap">
 <p>{link(TERMS,ATTRIBUTION)}</p><p>{link('https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng','Search the full Canadian Trademarks Database')} · {link('https://github.com/jsdyer/trademarktrail','Source and collection notes')} · {link('https://coolcode.ca/report/?tool=trademarktrail','Report a correction')}</p></div></footer></body></html>'''
@@ -80,7 +82,7 @@ def find_form(records):
         return ''.join(f'<option value="{sub(i)}">{sub(i)}</option>' for i in sorted({r[key] for r in records}))
     classes = sorted({int(n) for r in records for n in r["classes"]})
     class_options = "".join(f'<option value="{n}">Class {n}</option>' for n in classes)
-    examples = ('Donair', 'TIMBITS', 'CANADARM', 'BLUENOSE', 'Robertson', 'Nanaimo')
+    examples = ('Donair', 'TIMBITS', 'CANADARM', 'BLUENOSE', 'Robertson', 'Nanaimo', 'Hockey Night', 'Zellers')
     buttons = ''.join(f'<button type="button" data-example="{sub(q)}">{sub(q)}</button>' for q in examples
                       if any(q.casefold() in r['name'].casefold() for r in records))
     return (f'<form class="finder" data-filter hidden><div class="examples"><strong>Try a name</strong>{buttons}</div>'
@@ -181,6 +183,32 @@ def directory_intro(records, checked):
             f'<ul>{bars}</ul><p data-status-help hidden>Choose a status to start a new search below.</p></section>')
 
 
+def highlights(records, checked):
+    by_id = {r['number']:r for r in records}
+    if len({s[0] for s in STORIES}) != len(STORIES):
+        raise ValueError('Highlight anchors must be unique')
+    title = 'Canadian trademark highlights'
+    desc = 'Explore BLUENOSE rum, downloadable TIMBITS and Hockey Night in Canada board games through numbered Canadian trademark applications.'
+    body = ['<h1>'+title+'</h1><p class="lead">'+desc+'</p>',
+            '<p>Each entry describes what an application lists. A filing alone cannot tell you whether a product reached stores. Similar names can belong to different applicants. Check the official record for changes since '+display_date(checked)+'.</p>',
+            '<nav class="story-nav" aria-label="Jump to a trademark">'+
+            ''.join(link('#'+slug,label) for slug,label,*_ in STORIES)+'</nav>']
+    for slug,label,heading,copy,numbers in STORIES:
+        if len(set(numbers)) != len(numbers) or len(numbers)<2 or not set(numbers)<=by_id.keys():
+            raise ValueError('Check the application numbers for '+slug)
+        a,b = numbers[:2]
+        body.append(f'<section class="story" id="{slug}"><h2>{sub(heading)}</h2><p>{sub(copy)}</p><ol>')
+        for n in numbers:
+            r = by_id[n]
+            when = fmt(r.get('filed'))
+            body.append('<li><span class="mono">Filed '+when+'</span><div><strong>'+
+                        row_link(r,'../records/')+'</strong><br>'+sub(r['scope'])+
+                        '</div><div>'+sub(r['status'])+'<br>'+link(r['source'],'CIPO '+n+' ↗')+'</div></li>')
+        body.append('</ol>'+link('../?a='+a+'&b='+b+'#compare','Compare '+a+' and '+b,'secondary')+
+                    ' '+link('#main','Back to highlights')+'</section>')
+    return title,desc,''.join(body)
+
+
 def overview(edition,records):
     feat=records[0]
     return ('<div class="hero"><div><h1>Follow a Canadian trademark</h1>'
@@ -188,6 +216,9 @@ def overview(edition,records):
             '<p class="actions">'+link('#records','Find a trademark','primary')+' '+link('#compare','Compare marks','secondary')+' '+link(NATIONAL,'Full CIPO database','secondary national-shortcut')+'</p></div>'
             '<aside><p class="mono">Application '+feat['number']+'</p><h2>'+sub(feat['name'])+'</h2><p>'+sub(feat.get('intro') or feat['scope'])+'</p>'
             +link('records/'+feat['number']+'/','Read the timeline →')+'</aside></div>'
+            '<nav class="story-nav picks" aria-label="Featured trademark stories"><strong>Explore a filing</strong>'
+            +link('highlights/#bluenose','BLUENOSE rum')+link('highlights/#hockey','Hockey Night board games')
+            +link('highlights/#timbits','Downloadable TIMBITS')+link('highlights/','All highlights →')+'</nav>'
             '<section id="records"><h2>Search the CoolCode collection</h2><p>Try a name, registration number or product. Type an application number to open its official record directly. '
             'CIPO records checked '+display_date(edition['checked_at'])+'.</p>'
             +catalogue(records,'records/')+'</section>'+comparison(records))
@@ -201,6 +232,9 @@ def history(r,records,checked):
           f'<p class="lead">{sub(r["scope"])}</p><p class="mono">Application {number} · {sub(r["topic"])}</p>'
           f'<div class="panel"><p class="state">{sub(r["status"])}</p><p>Status observed {display_date(checked)}. {sub(summary(r))}</p>'
           f'<p>{link(r["source"],"Open the official CIPO record →")}</p></div>')
+    for field,bio in r.get('date_conflicts',{}).items():
+        lead+=(f'<p class="panel">CIPO gives two dates for “{sub(field)}”. Its biographical section shows {display_date(bio)}. '
+               f'This timeline and the comparison use the action history date, {display_date(r[field])}. Check the original record.</p>')
     if r.get('registration_number'):
         lead+=f'<p>Registration {sub(r["registration_number"])}.</p>'
     if r['classes']:
@@ -223,6 +257,9 @@ def history(r,records,checked):
         body+='<p>'+link('../'+other['number']+'/',number_label(other))+' · '+link('../../?a='+number+'&b='+other['number']+'#compare','Compare these two applications')+'</p>'
     else:
         body+='<p>'+link('../../?a='+number+'#compare','Compare this application with another mark')+'</p>'
+    for slug,_,heading,_,numbers in STORIES:
+        if number in numbers:
+            body+='<p>'+link('../../highlights/#'+slug,heading)+'</p>'
     if r['topic']=='Food and drink':
         body+='<p>'+link('https://coolcode.ca/maplelabel/','Check Canadian origin claims for named products in Maple Label')+'. Product origin is a separate question from trademark registration.</p>'
     if r['topic']=='Space and robotics':
@@ -251,7 +288,8 @@ def build(root=ROOT):
         write(stage/'index.html',page('','Explore selected Canadian trademarks and search the CIPO register',tool['description'],overview(edition,records),tool))
         rates=json.loads((root/'data/fees.json').read_text())
         write(stage/'fees/index.html', page('fees/', *fee_page(rates, records, edition.get('fee_check',{})), tool))
-        routes=['records/', 'fees/']
+        write(stage/'highlights/index.html',page('highlights/',*highlights(records,checked),tool))
+        routes=['records/', 'fees/', 'highlights/']
         directory=directory_intro(records,checked)+catalogue(records,'./')
         write(stage/'records/index.html',page('records/','Canadian trademark search and application histories',
               f'Search {len(records):,} selected Canadian trademark filings by name, number or status. See dated CIPO actions, compare applications and open the national register.',directory,tool))

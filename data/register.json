@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04",
+  "checked_at": "2026-12-06",
   "attribution": "Contains data licensed by Her Majesty the Queen in right of Canada, as represented by the Minister of Industry, the minister responsible for the administration of the Canadian Intellectual Property Office.",
   "licence": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/terms-and-conditions-use-canadian-intellectual-property-data",
   "records": [
@@ -2133,6 +2133,923 @@
       "filed": "1969-02-26",
       "registered": "1980-04-11",
       "registration_number": "TMA242961"
+    },
+    {
+      "number": "0357653",
+      "name": "HOCKEY NIGHT IN CANADA",
+      "status": "REGISTERED",
+      "classes": [
+        9,
+        28,
+        41
+      ],
+      "actions": [
+        {
+          "date": "1972-10-06",
+          "label": "Filed"
+        },
+        {
+          "date": "1978-05-12",
+          "label": "Registered"
+        },
+        {
+          "date": "1993-05-12",
+          "label": "Renewed"
+        },
+        {
+          "date": "1999-07-08",
+          "label": "Document Placed on File"
+        },
+        {
+          "date": "1999-09-22",
+          "label": "Document Placed on File"
+        },
+        {
+          "date": "1999-09-22",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "1999-10-26",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2002-04-17",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2002-04-17",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2002-04-17",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2008-05-12",
+          "label": "Renewed"
+        },
+        {
+          "date": "2008-10-30",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2014-05-01",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2014-05-01",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2014-05-09",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2014-05-09",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2015-06-08",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2022-03-24",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2023-05-12",
+          "label": "Renewed"
+        },
+        {
+          "date": "2024-03-20",
+          "label": "Nice Class(es) Acceptance Letter Sent"
+        },
+        {
+          "date": "2024-03-20",
+          "label": "Adjusted Renewal Fee Notice Sent"
+        },
+        {
+          "date": "2024-03-21",
+          "label": "Adjusted Renewal Fee Received"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/357653?lang=eng",
+      "filed": "1972-10-06",
+      "registered": "1978-05-12",
+      "registration_number": "TMA227771"
+    },
+    {
+      "number": "2320156",
+      "name": "HOCKEY NIGHT IN CANADA Logo",
+      "status": "ADVERTISED",
+      "classes": [
+        9,
+        14,
+        16,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        28,
+        35,
+        36,
+        38,
+        41
+      ],
+      "actions": [
+        {
+          "date": "2024-04-08",
+          "label": "Filed"
+        },
+        {
+          "date": "2024-04-08",
+          "label": "Created"
+        },
+        {
+          "date": "2024-04-08",
+          "label": "Formalized"
+        },
+        {
+          "date": "2024-04-18",
+          "label": "Pre-Assessment Letter Sent"
+        },
+        {
+          "date": "2025-05-23",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2025-08-18",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2025-08-18",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2025-08-21",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2026-03-18",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2026-07-24",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2026-10-07",
+          "label": "Approved"
+        },
+        {
+          "date": "2026-10-07",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2026-12-02",
+          "label": "Advertised"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2320156?lang=eng",
+      "filed": "2024-04-08"
+    },
+    {
+      "number": "2320155",
+      "name": "HOCKEY NIGHT IN CANADA & Design",
+      "status": "SEARCHED",
+      "classes": [
+        9,
+        14,
+        16,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        28,
+        35,
+        36,
+        38,
+        41
+      ],
+      "actions": [
+        {
+          "date": "2024-04-08",
+          "label": "Filed"
+        },
+        {
+          "date": "2024-04-08",
+          "label": "Created"
+        },
+        {
+          "date": "2024-04-08",
+          "label": "Formalized"
+        },
+        {
+          "date": "2024-04-18",
+          "label": "Pre-Assessment Letter Sent"
+        },
+        {
+          "date": "2025-05-23",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2025-08-18",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2025-08-18",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2026-03-10",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2026-07-24",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2026-10-07",
+          "label": "Approved"
+        },
+        {
+          "date": "2026-10-07",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2026-11-25",
+          "label": "Approval Removed"
+        },
+        {
+          "date": "2026-11-30",
+          "label": "Correspondence Created"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2320155?lang=eng",
+      "filed": "2024-04-08"
+    },
+    {
+      "number": "0234232",
+      "name": "BLUENOSE",
+      "status": "EXPUNGED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "1956-02-01",
+          "label": "Filed"
+        },
+        {
+          "date": "1956-09-07",
+          "label": "Registered"
+        },
+        {
+          "date": "1986-09-07",
+          "label": "Renewed"
+        },
+        {
+          "date": "2001-09-26",
+          "label": "Renewal Notice Sent"
+        },
+        {
+          "date": "2002-04-19",
+          "label": "Expunged - Failure to Renew"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/234232?lang=eng",
+      "filed": "1956-02-01",
+      "registered": "1956-09-07",
+      "registration_number": "TMA104341"
+    },
+    {
+      "number": "1730080",
+      "name": "Bluenose Wines",
+      "status": "REGISTERED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "2015-05-27",
+          "label": "Filed"
+        },
+        {
+          "date": "2015-05-28",
+          "label": "Created"
+        },
+        {
+          "date": "2015-06-01",
+          "label": "Formalized"
+        },
+        {
+          "date": "2015-11-27",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2015-11-27",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2016-06-14",
+          "label": "Default Notice Sent"
+        },
+        {
+          "date": "2016-07-21",
+          "label": "Default Removed"
+        },
+        {
+          "date": "2016-07-22",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2016-11-09",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2017-04-27",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2017-06-15",
+          "label": "Approved"
+        },
+        {
+          "date": "2017-07-05",
+          "label": "Advertised"
+        },
+        {
+          "date": "2017-10-20",
+          "label": "Allowed"
+        },
+        {
+          "date": "2017-10-20",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "2018-03-23",
+          "label": "Registered"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1730080?lang=eng",
+      "filed": "2015-05-27",
+      "registered": "2018-03-23",
+      "registration_number": "TMA993136"
+    },
+    {
+      "number": "0470014",
+      "name": "NEWFOUNDLAND SCREECH DE TERRE-NEUVE; DESIGN",
+      "status": "REGISTERED",
+      "classes": [
+        33
+      ],
+      "actions": [
+        {
+          "date": "1981-05-14",
+          "label": "Filed"
+        },
+        {
+          "date": "1982-03-19",
+          "label": "Registered"
+        },
+        {
+          "date": "1997-03-19",
+          "label": "Renewed"
+        },
+        {
+          "date": "1997-04-16",
+          "label": "Renewal Notice Sent"
+        },
+        {
+          "date": "2005-03-18",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2012-03-19",
+          "label": "Renewed"
+        },
+        {
+          "date": "2022-10-07",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-03-26",
+          "label": "Pre-Assessment Letter Sent"
+        },
+        {
+          "date": "2026-04-21",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-11-06",
+          "label": "Nice Class(es) Acceptance Letter Sent"
+        },
+        {
+          "date": "2027-03-19",
+          "label": "Renewed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/470014?lang=eng",
+      "filed": "1981-05-14",
+      "registered": "1982-03-19",
+      "registration_number": "TMA267419"
+    },
+    {
+      "number": "2117654",
+      "name": "ZELLERS",
+      "status": "SEARCHED",
+      "classes": [
+        35
+      ],
+      "actions": [
+        {
+          "date": "2021-06-30",
+          "label": "Filed"
+        },
+        {
+          "date": "2021-06-30",
+          "label": "Created"
+        },
+        {
+          "date": "2021-06-30",
+          "label": "Formalized"
+        },
+        {
+          "date": "2022-05-06",
+          "label": "Pre-Assessment Letter Sent"
+        },
+        {
+          "date": "2022-06-14",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2023-08-05",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2023-08-07",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2024-02-13",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2024-02-13",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2024-03-15",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "2024-05-02",
+          "label": "Note to file"
+        },
+        {
+          "date": "2024-09-23",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "2024-09-27",
+          "label": "Agent Name Changed"
+        },
+        {
+          "date": "2024-09-27",
+          "label": "Agent Name Changed"
+        },
+        {
+          "date": "2024-12-23",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2025-02-13",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "2025-07-16",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "2025-07-31",
+          "label": "Note to file"
+        },
+        {
+          "date": "2025-08-28",
+          "label": "Change of Title Registered"
+        },
+        {
+          "date": "2026-02-12",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "2026-04-21",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-08-26",
+          "label": "Extension of Time"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2117654?lang=eng",
+      "filed": "2021-06-30"
+    },
+    {
+      "number": "2137493",
+      "name": "ZELLERS RESTAURANT",
+      "status": "SEARCHED",
+      "classes": [
+        25,
+        35,
+        43
+      ],
+      "actions": [
+        {
+          "date": "2021-10-02",
+          "label": "Filed"
+        },
+        {
+          "date": "2021-10-02",
+          "label": "Created"
+        },
+        {
+          "date": "2021-10-02",
+          "label": "Formalized"
+        },
+        {
+          "date": "2022-05-16",
+          "label": "Pre-Assessment Letter Sent"
+        },
+        {
+          "date": "2023-06-27",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2023-06-27",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2023-12-01",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2024-01-15",
+          "label": "Default Notice Sent"
+        },
+        {
+          "date": "2024-03-28",
+          "label": "Default Removed"
+        },
+        {
+          "date": "2024-03-28",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2024-03-28",
+          "label": "Default Notice Sent"
+        },
+        {
+          "date": "2024-04-04",
+          "label": "Default Removed"
+        },
+        {
+          "date": "2024-04-04",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "2024-08-27",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2025-01-15",
+          "label": "Security Interest Placed"
+        },
+        {
+          "date": "2025-01-27",
+          "label": "Security Interest Amended"
+        },
+        {
+          "date": "2025-03-11",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2025-09-17",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2025-09-17",
+          "label": "Default Notice Sent"
+        },
+        {
+          "date": "2026-02-05",
+          "label": "Default Removed"
+        },
+        {
+          "date": "2026-02-05",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2026-05-24",
+          "label": "Amendment to Application"
+        },
+        {
+          "date": "2026-08-24",
+          "label": "Default Notice Sent"
+        },
+        {
+          "date": "2026-09-22",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2026-11-03",
+          "label": "Default Removed"
+        },
+        {
+          "date": "2026-11-03",
+          "label": "Correspondence Created"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2137493?lang=eng",
+      "filed": "2021-10-02"
+    },
+    {
+      "number": "1282771",
+      "name": "TERRY FOX RUN",
+      "status": "REGISTERED",
+      "classes": [
+        16,
+        25,
+        36,
+        41
+      ],
+      "actions": [
+        {
+          "date": "2005-12-13",
+          "label": "Filed"
+        },
+        {
+          "date": "2005-12-14",
+          "label": "Created"
+        },
+        {
+          "date": "2005-12-14",
+          "label": "Formalized"
+        },
+        {
+          "date": "2006-05-05",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2006-05-05",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2006-06-01",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2006-10-12",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "2007-04-30",
+          "label": "Approved"
+        },
+        {
+          "date": "2007-05-30",
+          "label": "Advertised"
+        },
+        {
+          "date": "2007-08-17",
+          "label": "Allowed"
+        },
+        {
+          "date": "2007-08-17",
+          "label": "Allowance Notice Sent"
+        },
+        {
+          "date": "2007-09-18",
+          "label": "Registered"
+        },
+        {
+          "date": "2015-06-22",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2017-01-11",
+          "label": "Amendment to Registration"
+        },
+        {
+          "date": "2018-03-27",
+          "label": "Rep for Service Changed"
+        },
+        {
+          "date": "2022-08-08",
+          "label": "Nice Class(es) Acceptance Letter Sent"
+        },
+        {
+          "date": "2022-09-18",
+          "label": "Renewed"
+        },
+        {
+          "date": "2024-09-25",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2026-08-12",
+          "label": "Amendment to Registration"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1282771?lang=eng",
+      "filed": "2005-12-13",
+      "registered": "2007-09-18",
+      "registration_number": "TMA696774"
+    },
+    {
+      "number": "0462067",
+      "name": "TERRY FOX - A PICTORIAL TRIBUTE TO THE MARATHON OF HOPE",
+      "status": "ABANDONED",
+      "classes": [],
+      "actions": [
+        {
+          "date": "1980-11-25",
+          "label": "Filed"
+        },
+        {
+          "date": "1982-07-09",
+          "label": "Abandoned"
+        },
+        {
+          "date": "1999-12-16",
+          "label": "Agent Name Changed"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/462067?lang=eng",
+      "filed": "1980-11-25"
+    },
+    {
+      "number": "2033324",
+      "name": "BLACKBERRY",
+      "status": "REGISTERED",
+      "classes": [
+        9,
+        38,
+        42
+      ],
+      "actions": [
+        {
+          "date": "2020-01-23",
+          "label": "Filed"
+        },
+        {
+          "date": "2020-01-23",
+          "label": "International Registration"
+        },
+        {
+          "date": "2020-06-10",
+          "label": "Created"
+        },
+        {
+          "date": "2020-06-10",
+          "label": "Formalized"
+        },
+        {
+          "date": "2020-06-11",
+          "label": "Designation Notification - Madrid Protocol"
+        },
+        {
+          "date": "2021-04-12",
+          "label": "Notification of Possible Opposition Sent"
+        },
+        {
+          "date": "2021-10-06",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2021-10-06",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2021-10-06",
+          "label": "Total Provisional Refusal"
+        },
+        {
+          "date": "2022-04-06",
+          "label": "Agent Changed"
+        },
+        {
+          "date": "2022-04-20",
+          "label": "Extension of Time"
+        },
+        {
+          "date": "2023-05-18",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2023-05-23",
+          "label": "Correspondence Created"
+        },
+        {
+          "date": "2023-12-11",
+          "label": "Default Notice Sent"
+        },
+        {
+          "date": "2024-09-27",
+          "label": "Default Removed"
+        },
+        {
+          "date": "2024-10-08",
+          "label": "Approved"
+        },
+        {
+          "date": "2024-10-08",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2024-11-06",
+          "label": "Advertised"
+        },
+        {
+          "date": "2024-11-06",
+          "label": "Opposition Start Date Notice Sent"
+        },
+        {
+          "date": "2025-01-24",
+          "label": "Registration Pending"
+        },
+        {
+          "date": "2025-01-24",
+          "label": "Registered"
+        },
+        {
+          "date": "2025-01-24",
+          "label": "Statement of Grant of Protection Sent (following a Provisional Refusal)"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/2033324?lang=eng",
+      "filed": "2020-01-23",
+      "registered": "2025-01-24",
+      "registration_number": "TMA1285410"
+    },
+    {
+      "number": "1908892",
+      "name": "BLACKBERRY",
+      "status": "REGISTERED",
+      "classes": [
+        42
+      ],
+      "actions": [
+        {
+          "date": "2018-07-11",
+          "label": "Filed"
+        },
+        {
+          "date": "2018-07-12",
+          "label": "Created"
+        },
+        {
+          "date": "2018-07-16",
+          "label": "Formalized"
+        },
+        {
+          "date": "2020-11-17",
+          "label": "Search Recorded"
+        },
+        {
+          "date": "2020-11-17",
+          "label": "Examiner's First Report"
+        },
+        {
+          "date": "2021-06-22",
+          "label": "Approved"
+        },
+        {
+          "date": "2021-06-22",
+          "label": "Approval Notice Sent"
+        },
+        {
+          "date": "2021-07-21",
+          "label": "Advertised"
+        },
+        {
+          "date": "2021-10-13",
+          "label": "Registration Pending"
+        },
+        {
+          "date": "2021-10-13",
+          "label": "Registration Fee Notice Sent"
+        },
+        {
+          "date": "2021-10-25",
+          "label": "Registered"
+        }
+      ],
+      "source": "https://ised-isde.canada.ca/cipo/trademark-search/1908892?lang=eng",
+      "filed": "2018-07-11",
+      "registered": "2021-10-25",
+      "registration_number": "TMA1112418"
     }
   ],
   "fee_check": {
