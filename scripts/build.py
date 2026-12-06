@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 import shutil
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
+from fees import class_count, fee_page
 from refresh import ATTRIBUTION, TERMS, ROOT, load_roster, source_url
 from search_metadata import add_search_metadata
 
@@ -49,7 +50,7 @@ def page(route, title, desc, body, tool):
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="trademarktrail"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap mast"><a class="brand" href="{prefix}">Trademark Trail</a><nav aria-label="Site">
-<a href="{prefix}records/">Selected records</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav></div></header>
+<a href="{prefix}records/">Selected records</a><a href="{prefix}fees/">Trademark fees</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav></div></header>
 <main id="main" class="wrap">{body}</main><footer><div class="wrap">
 <p>{link(TERMS,ATTRIBUTION)}</p><p>{link('https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng','Search the full Canadian Trademarks Database')} · {link('https://github.com/jsdyer/trademarktrail','Source and collection notes')} · {link('https://coolcode.ca/report/?tool=trademarktrail','Report a correction')}</p></div></footer></body></html>'''
     return content if route else add_search_metadata(content,tool, category='ReferenceApplication')
@@ -204,6 +205,8 @@ def history(r,records,checked):
         lead+=f'<p>Registration {sub(r["registration_number"])}.</p>'
     if r['classes']:
         lead+=' <p>Nice classes published in the register: '+', '.join(map(str,r['classes']))+'.</p>'
+    if class_count(r):
+        lead+=f'<p><a href="../../fees/?record={number}">What would this class count cost to file or renew?</a></p>'
     body=lead+'<section><h2>Key dates</h2><ol class="timeline">'
     important=[a for a in r['actions'] if a['label'] in MILESTONES]
     for a in important or r['actions']:
@@ -246,7 +249,9 @@ def build(root=ROOT):
         stage=Path(tmp)/'site'
         shutil.copytree(root/'web',stage)
         write(stage/'index.html',page('','Explore selected Canadian trademarks and search the CIPO register',tool['description'],overview(edition,records),tool))
-        routes=['records/']
+        rates=json.loads((root/'data/fees.json').read_text())
+        write(stage/'fees/index.html', page('fees/', *fee_page(rates, records, edition.get('fee_check',{})), tool))
+        routes=['records/', 'fees/']
         directory=directory_intro(records,checked)+catalogue(records,'./')
         write(stage/'records/index.html',page('records/','Canadian trademark search and application histories',
               f'Search {len(records):,} selected Canadian trademark filings by name, number or status. See dated CIPO actions, compare applications and open the national register.',directory,tool))

@@ -1,0 +1,18 @@
+{
+  "source": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/trademarks/fees-trademarks",
+  "reviewed": "2026-12-06",
+  "sha256": "638532ce859bd595c45cec5afaa12a57bc1290bafbd513f045ea7804cce1e563",
+  "examples": ["TIMBITS DESIGN", "ROOTS", "BEAVERTAILS", "CANADARM"],
+  "years": {
+    "2026": {
+      "application": {"online":49106, "other":64010, "extra":14904},
+      "renewal": {"online":59506, "other":74410, "extra":18549},
+      "opposition":111508
+    },
+    "2027": {
+      "application": {"online":49941, "other":65098, "extra":15157},
+      "renewal": {"online":60518, "other":75675, "extra":18864},
+      "opposition":113404
+    }
+  }
+}

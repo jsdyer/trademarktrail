@@ -2134,5 +2134,10 @@
       "registered": "1980-04-11",
       "registration_number": "TMA242961"
     }
-  ]
+  ],
+  "fee_check": {
+    "day": "2026-12-06",
+    "state": "matched",
+    "reviewed_hash": "638532ce859bd595c45cec5afaa12a57bc1290bafbd513f045ea7804cce1e563"
+  }
 }

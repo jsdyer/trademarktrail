@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 The CoolCode search covers selected applications. Sort by filing date or narrow the results by Nice class, which groups goods and services. Choose Unlisted for records without a published class in this collection. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation.
+The fee comparison uses the number of distinct Nice classes on a selected record. Compare the cost of one hypothetical application or renewal across payment years. Published rates cannot reveal what the owner paid.
 <!-- /coolcode:guide -->
 
 ## Read the source record
@@ -22,10 +23,15 @@ The site uses the shared CoolCode tool counter and [correction form](https://coo
 
 ## Expand or customize
 
+The [fee calculator](https://coolcode.ca/trademarktrail/fees/) uses integer Canadian cents in data/fees.json. Add a payment year from the linked CIPO schedule and update the worked examples, titles and tests alongside the rates. The examples list selects names from the saved register. Other records with valid class counts link directly to their own scenario. Change the reviewed date and hash only after reviewing the rules. The hash covers the UTF-8 text of the main element after joining whitespace-separated words with one space, as in scripts/fees.py. Follow the refresh, test and publication steps below.
+
+Weekly online collection compares the published text with the reviewed copy and stores a separate dated result in register.json. Changes or retrieval problems produce a review notice and preserve the dated rates. Local register replay skips the comparison. The calculator never assigns historical payments to an applicant.
+
+
 The shortcuts in `scripts/build.py` under `find_form` appear only when a saved name matches. Add a term to `examples` there to suggest a different search. Comparison shortcuts come from the roster.
 
 1. Add a seven-digit CIPO application number, a topic and a brief editorial scope note to `data/roster.json`. Preserve leading zeroes. Put the featured example first and optionally add a short question in its `intro` field. Its comparison opens by default. An optional `compare_with` names a different application already in the collection. For a verified issue, add a journal URL, publication date and page citation. Check any linked history or jurisdiction independently.
-2. From a Python 3.12 environment, install `python3 -m pip install -r scripts/collector-requirements.txt` and run `python3 scripts/refresh.py`. It requests only the named public pages, validates the returned numbers, labels and action histories, and replaces the single published edition after the collection succeeds. There is no archive of superseded editions on the site.
+2. From a Python 3.12 environment, install `python3 -m pip install -r scripts/collector-requirements.txt` and run `python3 scripts/refresh.py`. It checks the fee schedule and requests the named public pages, validates the returned numbers, labels and action histories, and replaces the single published edition after the collection succeeds. There is no archive of superseded editions on the site.
 3. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 scripts/build.py`. The default build is offline and uses the saved edition. To run the browser QA, install `tests/browser-requirements.txt` and Playwright Chromium, then run `python3 tests/browser_smoke.py`. For a locally installed Chromium, set `CHROMIUM_PATH`. Open `dist/` using a local HTTP server.
 4. Commit changed source, roster, edition and documentation. The main Pages workflow tests and deploys. Each profile has a permanent route using its application number. The result directory and profiles appear in the [native sitemap](https://coolcode.ca/trademarktrail/sitemap.xml).
 

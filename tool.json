@@ -12,7 +12,8 @@
     "opposition",
     "Canadian Trademarks Database",
     "trademark search",
-    "application numbers"
+    "application numbers",
+    "Canadian trademark fees"
   ],
   "icon": "files",
   "url": "/trademarktrail/",
@@ -22,7 +23,7 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Weekly",
-    "detail": "Selected CIPO register histories are checked weekly. Filing, action and registration dates are published with the observed status and official sources.",
+    "detail": "Selected CIPO register histories are checked weekly. Filing, action and registration dates are published with the observed status and official sources. The CIPO fee schedule supplies dated application, renewal and opposition rates.",
     "probes": [
       {
         "label": "Register checked",

@@ -46,7 +46,8 @@ class TestRecords(unittest.TestCase):
             build(root)
             xml=ElementTree.parse(root/'dist/sitemap.xml')
             urls=[e.text for e in xml.findall('.//{*}loc')]
-            self.assertEqual(len(urls),len(rows)+1)
+            self.assertEqual(len(urls),len(rows)+2)
+            self.assertIn("https://coolcode.ca/trademarktrail/fees/",urls)
             url='https://coolcode.ca/trademarktrail/records/9990001/'
             self.assertIn(url,urls)
             text=(root/'dist/records/9990001/index.html').read_text()

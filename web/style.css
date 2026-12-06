@@ -53,3 +53,20 @@ thead{background:#f1eafb}
 .status-summary strong { font-size:1.15rem }
 .status-track { grid-column:1/-1; background:#e8e1ed }
 .status-track span { display:block; height:.42rem; background:var(--accent) }
+
+.fee-guide{max-width:54rem;margin:auto;overflow-wrap:anywhere}
+#fee-tool,.fee-years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+#fee-tool{background:white;border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+.fee-input,.fee-slip{padding:clamp(1rem,3vw,1.6rem)}
+.fee-input label,.fee-input :is(input,select){display:block;width:100%;min-width:0;margin-bottom:.9rem}
+.fee-input .actions{gap:.45rem}
+.fee-input button{font-size:.9rem;padding:.45rem .65rem}
+.fee-slip{background:#321949;color:white;font-variant-numeric:tabular-nums}
+.fee-slip h2{color:white;font-size:1.5rem}
+.fee-amount{display:block;color:#fff;font-size:2rem}
+.fee-bar{display:flex;height:.68rem;margin:.4rem 0;background:#59456c}
+.fee-bar .first,.fee-key.first::before{background:#78dfbc}
+.fee-bar .extra,.fee-key.extra::before{background:#ffcb76}
+.fee-key::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.5rem}
+.fee-years ul{padding-left:1.3rem}
+@media(max-width:43rem){#fee-tool,.fee-years{grid-template-columns:minmax(0,1fr)}}

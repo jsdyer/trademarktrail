@@ -100,9 +100,11 @@ def fetch(number):
     return raw
 
 
-def refresh(roster, dest, read=fetch):
+def refresh(roster, dest, read=fetch, fee_check=None):
     records = [parse_record(read(item['number']), item['number']) for item in roster]
     edition = dict(checked_at=datetime.now(timezone.utc).date().isoformat(), attribution=ATTRIBUTION, licence=TERMS, records=records)
+    if fee_check is not None:
+        edition['fee_check'] = fee_check
     with NamedTemporaryFile('w', dir=dest.parent, delete=False, encoding='utf-8') as temp:
         json.dump(edition,temp,ensure_ascii=False,indent=2)
         temp.write('\n')
@@ -115,5 +117,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     roster = load_roster(ROOT/'data/roster.json')
     read = (lambda n: (args.source_directory/(str(int(n))+'.html')).read_bytes()) if args.source_directory else fetch
-    refresh(roster,ROOT/'data/register.json',read)
+    from fees import inspect
+    check = None if args.source_directory else inspect(json.loads((ROOT/'data/fees.json').read_text()))
+    refresh(roster,ROOT/'data/register.json',read,check)
     print(f"Validated {len(roster)} official register pages")

@@ -24,3 +24,12 @@ export function nationalURL(raw) {
   }
   return url.href;
 }
+
+// All amounts are integer Canadian cents. Each comparison assumes one payment year.
+export function feeTotal(rates, channel, classes) {
+  if (!Number.isInteger(classes) || classes < 1 || classes > 45 || !['online','other'].includes(channel)) {
+    throw new RangeError('Choose a submission channel and a whole class count from 1 to 45.');
+  }
+  const first = rates[channel], extra = (classes - 1) * rates.extra;
+  return {first, extra, total:first + extra};
+}
