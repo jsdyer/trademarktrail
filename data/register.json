@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11",
+  "checked_at": "2026-12-12",
   "attribution": "Contains data licensed by Her Majesty the Queen in right of Canada, as represented by the Minister of Industry, the minister responsible for the administration of the Canadian Intellectual Property Office.",
   "licence": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/terms-and-conditions-use-canadian-intellectual-property-data",
   "records": [
@@ -2071,10 +2071,6 @@
         }
       ],
       "source": "https://ised-isde.canada.ca/cipo/trademark-search/344307?lang=eng",
-      "date_conflicts": {
-        "filed": "2979-07-09",
-        "registered": "1976-03-23"
-      },
       "filed": "1971-07-09",
       "registered": "1976-03-26",
       "registration_number": "TMA212900"
@@ -3057,7 +3053,7 @@
     }
   ],
   "fee_check": {
-    "day": "2026-12-11",
+    "day": "2026-12-12",
     "state": "matched",
     "reviewed_hash": "638532ce859bd595c45cec5afaa12a57bc1290bafbd513f045ea7804cce1e563"
   }
