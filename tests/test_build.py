@@ -52,7 +52,21 @@ class TestRecords(unittest.TestCase):
             build(root)
             xml=ElementTree.parse(root/'dist/sitemap.xml')
             urls=[e.text for e in xml.findall('.//{*}loc')]
-            self.assertEqual(len(urls),len(rows)+3)
+            self.assertEqual(len(urls),len(rows)+4)
+            privacy='https://coolcode.ca/trademarktrail/address-privacy/'
+            self.assertIn(privacy,urls)
+            guide=(root/'dist/address-privacy/index.html').read_text()
+            self.assertIn('rel="canonical" href="'+privacy+'"',guide)
+            self.assertIn('Request to redact or remove documents',guide)
+            self.assertIn('Demande de caviardage ou de retrait de documents',guide)
+            self.assertIn('automatically publish your request',guide)
+            self.assertIn('trademarks/practice-notices/requests-redact-postal-addresses',guide)
+            self.assertIn('trademarks/trademark-online-services-release-notes',guide)
+            for path in ('index.html','records/index.html'):
+                search=(root/'dist'/path).read_text()
+                self.assertIn('name="referrer" content="no-referrer"',search)
+                self.assertIn('aria-describedby="query-note"',search)
+                self.assertIn('Your search appears in the page URL',search)
             self.assertIn("https://coolcode.ca/trademarktrail/fees/",urls)
             self.assertIn("https://coolcode.ca/trademarktrail/highlights/",urls)
             stories=(root/'dist/highlights/index.html').read_text()
@@ -66,6 +80,7 @@ class TestRecords(unittest.TestCase):
             self.assertIn('rel="canonical" href="'+url+'"',text)
             self.assertIn(ATTRIBUTION,text)
             self.assertIn('New test mark.',text)
+            self.assertIn('href="../../address-privacy/"',text)
 
             # Withdrawing an application must clear old files as well as search results.
             roster.write_text(json.dumps(rows[:-1]))

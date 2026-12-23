@@ -114,6 +114,12 @@ def run():
                 expect(native.locator('h1')).to_have_text('BLUENOSE')
                 expect(native.locator('.state')).to_have_text(records['0170580']['status'])
                 assert native.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                native.get_by_role('link',name='What can CIPO redact').click()
+                assert native.url == base+'address-privacy/'
+                native.get_by_label('The address you want masked').check()
+                native.locator('details summary').click()
+                expect(native.locator('details p')).to_be_visible()
+                assert native.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 native.goto(base+'highlights/#hockey')
                 expect(native.locator('#hockey a[href="../records/0357653/"]')).to_be_visible()
                 assert native.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -123,6 +129,28 @@ def run():
                 expect(page.get_by_label('Second mark')).to_have_value('0234232')
                 for width in (320,1200):
                     page.set_viewport_size({'width':width,'height':900})
+                    page.goto(base+('records/' if width==320 else ''))
+                    expect(page.locator('#query-note')).to_be_visible()
+                    page.get_by_label('Find a mark or number').fill('CANADARM')
+                    assert 'q=CANADARM' in page.url
+                    with page.expect_request(base+'address-privacy/') as request:
+                        page.get_by_role('link',name='Is your home address').click()
+                    assert 'referer' not in request.value.all_headers()
+                    assert page.url == base+'address-privacy/'
+                    expect(page.locator('main input:not([type=checkbox]), main form, main textarea')).to_have_count(0)
+                    checks=page.get_by_role('checkbox')
+                    expect(checks).to_have_count(5)
+                    local_requests=[]
+                    def record_request(req):
+                        local_requests.append(req.url)
+                    page.on('request',record_request)
+                    checks.first.check()
+                    expect(checks.first).to_be_checked()
+                    checks.first.uncheck()
+                    page.remove_listener('request',record_request)
+                    assert not local_requests and page.url == base+'address-privacy/'
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.screenshot(path=str(shots/f'privacy-{width}.png'),full_page=True)
                     page.goto(base+'fees/')
                     expect(page.locator('.fee-amount').first).to_have_text('$491.06')
                     page.locator('button[data-example]').filter(has_text='CANADARM').click()

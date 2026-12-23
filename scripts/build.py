@@ -9,6 +9,7 @@ import shutil
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 from highlights import STORIES
+from address_privacy import privacy_page
 from fees import class_count, fee_page
 from refresh import ATTRIBUTION, TERMS, ROOT, load_roster, source_url
 from search_metadata import add_search_metadata
@@ -44,7 +45,7 @@ def page(route, title, desc, body, tool):
           f'<meta property="og:title" content="{sub(title)}"><meta property="og:description" content="{sub(desc)}">'
           f'<meta property="og:type" content="website">') if route else ''
     content=f'''<!doctype html>
-<html lang="en-CA"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{sub(title)} · CoolCode</title><meta name="description" content="{sub(desc)}">{tags}
 <link rel="icon" type="image/svg+xml" href="{prefix}folio.svg"><meta name="theme-color" content="#412364">
 <link rel="stylesheet" href="{prefix}style.css"><script type="module" src="{prefix}app.mjs"></script>
@@ -77,7 +78,7 @@ def row_link(r,prefix):
 NATIONAL = 'https://ised-isde.canada.ca/cipo/trademark-search/srch?lang=eng'
 
 
-def find_form(records):
+def find_form(records, root):
     def options(key):
         return ''.join(f'<option value="{sub(i)}">{sub(i)}</option>' for i in sorted({r[key] for r in records}))
     classes = sorted({int(n) for r in records for n in r["classes"]})
@@ -85,8 +86,10 @@ def find_form(records):
     examples = ('Donair', 'TIMBITS', 'CANADARM', 'BLUENOSE', 'Robertson', 'Nanaimo', 'Hockey Night', 'Zellers')
     buttons = ''.join(f'<button type="button" data-example="{sub(q)}">{sub(q)}</button>' for q in examples
                       if any(q.casefold() in r['name'].casefold() for r in records))
-    return (f'<form class="finder" data-filter hidden><div class="examples"><strong>Try a name</strong>{buttons}</div>'
-            '<div class="filters"><label>Find a mark or number<input name="q" type="search" maxlength="500" placeholder="Try a brand, product or number"></label>'
+    return (f'<p>{link(root+"address-privacy/", "Is your home address on a trademark document?")}</p>'
+            f'<form class="finder" data-filter hidden><div class="examples"><strong>Try a name</strong>{buttons}</div>'
+            '<p id="query-note" class="small">Your search appears in the page URL. Keep home addresses and other private details out of this box.</p>'
+            '<div class="filters"><label>Find a mark or number<input name="q" type="search" aria-describedby="query-note" autocomplete="off" maxlength="500" placeholder="Try a brand, product or number"></label>'
             f'<label>Topic<select name="topic"><option value="">All topics</option>{options("topic")}</select></label>'
             f'<label>CIPO status<select name="status"><option value="">All statuses</option>{options("status")}</select></label>'
             f'<label>Nice class<select name="nice"><option value="">Any class</option>{class_options}<option value="missing">Unlisted</option></select></label>'
@@ -118,7 +121,7 @@ def catalogue(records,prefix):
                      + ('<p class="small">Nice classes · '+', '.join(map(str,r['classes']))+'</p>' if r['classes'] else '')
                      + (f'<p class="small">Registration {sub(r["registration_number"])}</p>' if r.get('registration_number') else '')
                      + f'<p class="cardend">{sub(r["status"])} · filed {fmt(r.get("filed"))}</p>{paired}</li>')
-    return find_form(records)+ '<ul class="cards">'+''.join(cards)+'</ul>'
+    return find_form(records, '../' if prefix == './' else './')+ '<ul class="cards">'+''.join(cards)+'</ul>'
 
 
 def summary(r):
@@ -231,7 +234,8 @@ def history(r,records,checked):
     lead=(f'<p>{link("../","‹ All trademark records")}</p><h1>{sub(name)}</h1>'
           f'<p class="lead">{sub(r["scope"])}</p><p class="mono">Application {number} · {sub(r["topic"])}</p>'
           f'<div class="panel"><p class="state">{sub(r["status"])}</p><p>Status observed {display_date(checked)}. {sub(summary(r))}</p>'
-          f'<p>{link(r["source"],"Open the official CIPO record →")}</p></div>')
+          f'<p>{link(r["source"],"Open the official CIPO record →")}</p>'
+          '<a href="../../address-privacy/">What can CIPO redact from a trademark document?</a></div>')
     for field,bio in r.get('date_conflicts',{}).items():
         lead+=(f'<p class="panel">CIPO gives two dates for “{sub(field)}”. Its biographical section shows {display_date(bio)}. '
                f'This timeline and the comparison use the action history date, {display_date(r[field])}. Check the original record.</p>')
@@ -289,7 +293,8 @@ def build(root=ROOT):
         rates=json.loads((root/'data/fees.json').read_text())
         write(stage/'fees/index.html', page('fees/', *fee_page(rates, records, edition.get('fee_check',{})), tool))
         write(stage/'highlights/index.html',page('highlights/',*highlights(records,checked),tool))
-        routes=['records/', 'fees/', 'highlights/']
+        write(stage/'address-privacy/index.html',page('address-privacy/',*privacy_page(),tool))
+        routes=['records/', 'fees/', 'highlights/', 'address-privacy/']
         directory=directory_intro(records,checked)+catalogue(records,'./')
         write(stage/'records/index.html',page('records/','Canadian trademark search and application histories',
               f'Search {len(records):,} selected Canadian trademark filings by name, number or status. See dated CIPO actions, compare applications and open the national register.',directory,tool))

@@ -27,7 +27,15 @@ Following the national link opens CIPO’s own search with the text in its All f
 
 The site uses the shared CoolCode tool counter and [correction form](https://coolcode.ca/report/?tool=trademarktrail).
 
+## Address privacy
+
+The [address privacy guide](https://coolcode.ca/trademarktrail/address-privacy/) distinguishes the public database entry, the copies on the Trademarks Document Retrieval Service and the official file. It links to CIPO’s own instructions. Visitors can tick a checklist without entering an address or uploading a document. The checklist works without JavaScript and has no submission or storage code.
+
+The two search forms explain that the page URL includes the query. A no-referrer policy keeps that URL out of the Referer header on subsequent requests. Sharing or reloading the URL still shares the query with the recipient or server.
+
 ## Expand or customize
+
+Review the address guide in `scripts/address_privacy.py` against the linked practice notice and both languages of the Trademark E-Services release notes before changing the labels or review date. This editorial review is independent of the weekly register check. Follow the test, build and publication steps below.
 
 The [fee calculator](https://coolcode.ca/trademarktrail/fees/) uses integer Canadian cents in data/fees.json. Add a payment year from the linked CIPO schedule and update the worked examples, titles and tests alongside the rates. The examples list selects names from the saved register. Other records with valid class counts link directly to their own scenario. Change the reviewed date and hash only after reviewing the rules. The hash covers the UTF-8 text of the main element after joining whitespace-separated words with one space, as in scripts/fees.py. Follow the refresh, test and publication steps below.
 
